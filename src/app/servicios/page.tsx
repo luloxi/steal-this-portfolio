@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ContactTrigger } from "@/components/contact-modal";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
+import { InboxCase } from "@/components/inbox-case";
 import { ServiceArt } from "@/components/landing-visuals";
 import { PageShell } from "@/components/page-shell";
 import { HOME_PROJECT_IDS, SERVICE_IDS, homeCopy, withExtraFaq } from "@/content/home-copy";
@@ -18,6 +19,7 @@ import "../showcase.css";
 import "../landing.css";
 import "../service-art.css";
 import "./servicios.css";
+import "./inbox-case.css";
 
 const accents = ["var(--joy-1)", "var(--joy-2)", "var(--joy-3)", "var(--joy-4)", "var(--joy-5)"];
 
@@ -65,6 +67,7 @@ export default async function ServicesPage() {
                       </ul>
                       <ContactTrigger className="hm-more ln-btn" prefill={it.hireMessage} data-testid={`service-cta-${id}`}>{it.cta}</ContactTrigger>
                     </div>
+                    {id === "automatizacion" ? <InboxCase locale={locale} /> : null}
                   </li>
                 );
               })}

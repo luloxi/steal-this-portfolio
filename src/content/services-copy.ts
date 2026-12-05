@@ -24,6 +24,33 @@ export type ServicesCopy = {
   recipes: { body: string; link: string };
   closing: { title: string; cta: string };
   offers: { name: string; description: string }[];
+  inboxCase: {
+    kicker: string;
+    lead: string;
+    before: string;
+    after: string;
+    compose: string;
+    inbox: string;
+    sent: string;
+    drafts: string;
+    spam: string;
+    trash: string;
+    more: string;
+    labelsTitle: string;
+    labels: {
+      jobs: string;
+      action: string;
+      news: string;
+      courses: string;
+      events: string;
+      projects: string;
+      memories: string;
+      paperwork: string;
+      money: string;
+      health: string;
+      travel: string;
+    };
+  };
 };
 
 export const servicesCopy: Record<Locale, ServicesCopy> = {
@@ -102,6 +129,33 @@ export const servicesCopy: Record<Locale, ServicesCopy> = {
       { name: "Agentes", description: "Ayudantes que hacen tareas completas con permisos acotados y tu aprobación antes de enviar." },
       { name: "Automatización", description: "Mail, planillas, formularios, agendas y WhatsApp conectados para que lo repetitivo corra solo." },
     ],
+    inboxCase: {
+      kicker: "Un caso de un cliente",
+      lead: "Tu bandeja se ordena sola en las categorías que recibís.",
+      before: "Antes",
+      after: "Después",
+      compose: "Redactar",
+      inbox: "Recibidos",
+      sent: "Enviados",
+      drafts: "Borradores",
+      spam: "Spam",
+      trash: "Papelera",
+      more: "Más",
+      labelsTitle: "Etiquetas",
+      labels: {
+        jobs: "Job applications",
+        action: "Acción requerida",
+        news: "Noticias",
+        courses: "Cursos",
+        events: "Eventos",
+        projects: "Proyectos",
+        memories: "Recuerdos",
+        paperwork: "Trámites",
+        money: "Dinero",
+        health: "Salud",
+        travel: "Viajes",
+      },
+    },
   },
   en: {
     meta: {
@@ -178,5 +232,32 @@ export const servicesCopy: Record<Locale, ServicesCopy> = {
       { name: "Agents", description: "Helpers that do whole tasks with narrow permissions and your approval before anything goes out." },
       { name: "Automation", description: "Email, sheets, forms, calendars and WhatsApp connected so the repetitive work runs on its own." },
     ],
+    inboxCase: {
+      kicker: "A client's case",
+      lead: "Your inbox sorts itself into the categories you receive.",
+      before: "Before",
+      after: "After",
+      compose: "Compose",
+      inbox: "Inbox",
+      sent: "Sent",
+      drafts: "Drafts",
+      spam: "Spam",
+      trash: "Trash",
+      more: "More",
+      labelsTitle: "Labels",
+      labels: {
+        jobs: "Job applications",
+        action: "Action needed",
+        news: "News",
+        courses: "Courses",
+        events: "Events",
+        projects: "Projects",
+        memories: "Memories",
+        paperwork: "Paperwork",
+        money: "Money",
+        health: "Health",
+        travel: "Travel",
+      },
+    },
   },
 };

@@ -69,3 +69,47 @@ test("recipes: both languages, only Grok, Grok Bot and Hermes", async () => {
   }
   assert.match(recipesToText(), /https:\/\/lulox\.com\.ar\/en\/recipes/);
 });
+
+test("inbox case: client before/after, high counts, labels in both languages", async () => {
+  const { servicesCopy } = await import("../src/content/services-copy.ts");
+  const { INBOX_CASE_COUNTS, formatInboxCount } = await import("../src/components/inbox-case.tsx");
+  assert.equal(INBOX_CASE_COUNTS.before.inbox, 18593);
+  assert.equal(INBOX_CASE_COUNTS.before.spam, 23091);
+  assert.equal(INBOX_CASE_COUNTS.after.inbox, 23);
+  assert.equal(INBOX_CASE_COUNTS.after.spam, 24);
+  assert.equal(formatInboxCount(18593, "es"), "18.593");
+  assert.equal(formatInboxCount(23091, "es"), "23.091");
+  assert.equal(formatInboxCount(18593, "en"), "18,593");
+  assert.equal(formatInboxCount(23091, "en"), "23,091");
+  const es = servicesCopy.es.inboxCase;
+  const en = servicesCopy.en.inboxCase;
+  assert.deepEqual(Object.keys(es), Object.keys(en));
+  assert.deepEqual(Object.keys(flattenCopy(es)).sort(), Object.keys(flattenCopy(en)).sort());
+  assert.deepEqual(Object.keys(es.labels), Object.keys(en.labels));
+  assert.equal(es.lead, "Tu bandeja se ordena sola en las categorías que recibís.");
+  assert.equal(es.kicker, "Un caso de un cliente");
+  assert.equal(es.labels.paperwork, "Trámites");
+  assert.equal(es.inbox, "Recibidos");
+  assert.equal(es.spam, "Spam");
+  assert.equal(es.labelsTitle, "Etiquetas");
+  assert.equal(en.inbox, "Inbox");
+  assert.equal(en.sent, "Sent");
+  assert.equal(en.drafts, "Drafts");
+  assert.equal(en.spam, "Spam");
+  assert.equal(en.trash, "Trash");
+  assert.equal(en.more, "More");
+  assert.equal(en.labelsTitle, "Labels");
+  assert.equal(en.labels.jobs, "Job applications");
+  assert.equal(en.labels.action, "Action needed");
+  assert.equal(en.labels.news, "News");
+  assert.equal(en.labels.courses, "Courses");
+  assert.equal(en.labels.events, "Events");
+  assert.equal(en.labels.projects, "Projects");
+  assert.equal(en.labels.memories, "Memories");
+  assert.equal(en.labels.paperwork, "Paperwork");
+  assert.equal(en.labels.money, "Money");
+  assert.equal(en.labels.health, "Health");
+  assert.equal(en.labels.travel, "Travel");
+  const all = [es, en].flatMap((c) => [c.kicker, c.lead, c.before, c.after, ...Object.values(c.labels)]).join(" ");
+  assert.doesNotMatch(all, /Luciano|Lulox|\u2014/i);
+});
