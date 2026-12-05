@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { ContactTrigger } from "@/components/contact-modal";
 import { ResearchNotebook, ServiceArt } from "@/components/landing-visuals";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { HomeHeader } from "@/components/home-header";
 import { CopyText } from "@/components/copy-text";
 import { GitHubIcon, InstagramBrandIcon, LinkedInIcon, TelegramIcon, XIcon } from "@/components/icons/social";
@@ -155,6 +156,7 @@ export function HomeView() {
         <ContactTrigger className="hm-cta-link ln-btn" tabIndex={stickyOn ? 0 : -1} data-testid="sticky-cta">{c.hero.ctaHire}</ContactTrigger>
       </div>
       <footer className="hm-footer">
+        <NewsletterForm />
         <nav className="hm-footer-links" aria-label="Social">
           <Link href={href("/recetas")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.recipes" value={c.footer.recipes} /></Link>
           <Link href={href("/servicios")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.services" value={c.footer.services} /></Link>

@@ -113,3 +113,13 @@ test("inbox case: client before/after, high counts, labels in both languages", a
   const all = [es, en].flatMap((c) => [c.kicker, c.lead, c.before, c.after, ...Object.values(c.labels)]).join(" ");
   assert.doesNotMatch(all, /Luciano|Lulox|\u2014/i);
 });
+
+test("newsletter form copy: same keys in both languages, short, no em dashes or semicolons", () => {
+  const es = homeCopy.es.newsletter;
+  const en = homeCopy.en.newsletter;
+  assert.deepEqual(Object.keys(es).sort(), Object.keys(en).sort());
+  for (const text of [...Object.values(es), ...Object.values(en)]) {
+    assert.ok(text.length > 0 && text.length < 90, text);
+    assert.doesNotMatch(text, /[\u2014;]/);
+  }
+});

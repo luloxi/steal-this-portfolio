@@ -104,3 +104,16 @@
 .ln-sticky .ln-btn { width: 100%; }
 @media (min-width: 760px) { .ln-sticky { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ln-sticky { transition: none; } }
+
+/* Newsletter (footer): one field, one button, the result right below. */
+.nl-form { width: min(26rem, 100%); display: flex; flex-direction: column; align-items: stretch; gap: .5rem; text-align: center; }
+.nl-title { margin: 0; font-size: .95rem; color: var(--ln-muted); }
+.nl-row { display: flex; gap: .5rem; }
+.nl-input { flex: 1 1 auto; min-width: 0; min-height: 2.9rem; padding: .55rem .85rem; font: inherit; font-size: 1rem; color: var(--ln-ink); background: var(--ln-card); border: 1px solid var(--ln-line); border-radius: .7rem; }
+.nl-input:focus-visible { outline: 2px solid var(--ln-human); outline-offset: 1px; }
+.nl-btn { flex: none; min-height: 2.9rem; padding: .55rem 1.1rem; font: inherit; font-size: .98rem; font-weight: 600; color: var(--ln-core-fg); background: var(--ln-core-bg); border: 0; border-radius: .7rem; cursor: pointer; touch-action: manipulation; }
+.nl-btn:disabled { cursor: not-allowed; opacity: .6; }
+.nl-status { margin: 0; min-height: 1.4em; font-size: .92rem; line-height: 1.4; color: var(--ln-ink); }
+.nl-status.is-error { color: var(--ln-check); }
+.nl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 380px) { .nl-row { flex-direction: column; } }
