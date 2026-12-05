@@ -3,15 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { ContactTrigger } from "@/components/contact-modal";
-import { BuiltShot, FlowChips, HeroFlow } from "@/components/landing-visuals";
+import { ResearchNotebook, ServiceArt } from "@/components/landing-visuals";
 import { HomeHeader } from "@/components/home-header";
 import { CopyText } from "@/components/copy-text";
-import { FaqList } from "@/components/faq-list";
-import type { FaqItem } from "@/lib/faq";
 import { GitHubIcon, InstagramBrandIcon, LinkedInIcon, TelegramIcon, XIcon } from "@/components/icons/social";
 import { useSiteSettings } from "@/components/site-settings-context";
-import { BUILT_ART, CASE_HUMAN_STEP } from "@/content/home-copy";
-import { RECIPES } from "@/content/recipes";
+import { SERVICE_IDS } from "@/content/home-copy";
 import { useLocale } from "@/i18n/locale-provider";
 
 const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
@@ -49,7 +46,7 @@ function useStickyCta() {
 }
 
 /** Scrolling landing page. Theme and language controls stay fixed in the layout. */
-export function HomeView({ faq }: { faq: FaqItem[] }) {
+export function HomeView() {
   const { t, href, locale, landing } = useLocale();
   const site = useSiteSettings();
   // Code defaults + edits saved from edit mode (D1 site_copy "landing.*").
@@ -79,10 +76,11 @@ export function HomeView({ faq }: { faq: FaqItem[] }) {
       <main className="hm-main ln-main">
         <header className="ln-hero" ref={heroRef}>
           <div className="ln-hero-text">
+            <CopyText as="p" className="ln-kicker" copyKey="landing.home.hero.kicker" value={c.hero.kicker} />
             <CopyText as="h1" className="ln-title" copyKey="landing.home.hero.title" value={c.hero.title} />
             <CopyText as="p" className="ln-lead" copyKey="landing.home.hero.lead" value={c.hero.lead} />
             <div className="ln-actions">
-              <Link href={href("/recetas")} className="hm-cta-link ln-btn" data-testid="hero-recipes"><CopyText copyKey="landing.home.hero.ctaRecipes" value={c.hero.ctaRecipes} /></Link>
+              <a href="#servicios" className="hm-cta-link ln-btn" data-testid="hero-services"><CopyText copyKey="landing.home.hero.ctaServices" value={c.hero.ctaServices} /></a>
               <ContactTrigger className="hm-more ln-btn" data-testid="hero-cta"><CopyText copyKey="landing.home.hero.ctaHire" value={c.hero.ctaHire} /></ContactTrigger>
             </div>
             <ul className="ln-checks">
@@ -91,83 +89,34 @@ export function HomeView({ faq }: { faq: FaqItem[] }) {
               ))}
             </ul>
           </div>
-          <HeroFlow
-            inputs={c.flow.inputs}
-            core={c.flow.core}
-            human={c.flow.human}
-            outputs={c.flow.outputs}
-            label={locale === "es" ? "Cómo viaja una tarea sola hasta donde la necesitás" : "How a task travels on its own to where you need it"}
+          <ResearchNotebook
+            title={c.hero.notebook.title}
+            open={c.hero.notebook.open}
+            rows={c.hero.notebook.rows}
+            label={locale === "es" ? "Un par de preguntas que investigo y cómo salieron" : "A few questions I research and how they turned out"}
           />
         </header>
 
-        <section id="caminos" className="ln-section hm-anchor" aria-labelledby="ln-paths">
-          <h2 id="ln-paths" className="ln-h2"><CopyText copyKey="landing.home.paths.title" value={c.paths.title} /></h2>
-          <div className="ln-paths">
-            <Link href={href("/recetas")} className="ln-path ln-path-diy" data-testid="path-diy">
-              <CopyText as="span" className="ln-path-tag" copyKey="landing.home.paths.diy.tag" value={c.paths.diy.tag} />
-              <CopyText as="h3" className="ln-path-title" copyKey="landing.home.paths.diy.title" value={c.paths.diy.title} />
-              <CopyText as="p" className="ln-path-body" copyKey="landing.home.paths.diy.body" value={c.paths.diy.body} />
-              <span className="ln-path-cta"><CopyText copyKey="landing.home.paths.diy.cta" value={c.paths.diy.cta} /> ▸</span>
-            </Link>
-            <ContactTrigger className="ln-path ln-path-done" data-testid="path-done">
-              <CopyText as="span" className="ln-path-tag" copyKey="landing.home.paths.done.tag" value={c.paths.done.tag} />
-              <CopyText as="h3" className="ln-path-title" copyKey="landing.home.paths.done.title" value={c.paths.done.title} />
-              <CopyText as="p" className="ln-path-body" copyKey="landing.home.paths.done.body" value={c.paths.done.body} />
-              <span className="ln-path-cta"><CopyText copyKey="landing.home.paths.done.cta" value={c.paths.done.cta} /> ▸</span>
-            </ContactTrigger>
-          </div>
-        </section>
-
-        <section id="que-hace-solo" className="ln-section hm-anchor" aria-labelledby="ln-cases">
-          <h2 id="ln-cases" className="ln-h2"><CopyText copyKey="landing.home.featured.title" value={c.featured.title} /></h2>
-          <CopyText as="p" className="ln-note" copyKey="landing.home.featured.note" value={c.featured.note} />
-          <ul className="ln-cases">
-            {c.featured.items.map((it, i) => {
-              const r = RECIPES[i];
+        <section id="servicios" className="ln-section hm-anchor" aria-labelledby="ln-services">
+          <h2 id="ln-services" className="ln-h2"><CopyText copyKey="landing.home.services.title" value={c.services.title} /></h2>
+          <CopyText as="p" className="ln-note" copyKey="landing.home.services.note" value={c.services.note} />
+          <ul className="sv-tiles">
+            {SERVICE_IDS.map((id, i) => {
+              const it = c.services.items[i];
               return (
-                <li key={i} className="ln-case">
-                  <CopyText as="p" className="ln-case-problem" copyKey={`landing.home.featured.items.${i}.problem`} value={it.problem} />
-                  <CopyText as="p" className="ln-case-body" copyKey={`landing.home.featured.items.${i}.solves`} value={it.solves} />
-                  <FlowChips steps={it.flow} human={CASE_HUMAN_STEP[i] ?? -1} />
-                  {r ? (
-                    <div className="ln-case-links">
-                      <Link href={`${href("/recetas")}#${r.slug}`} className="ln-recipe-link">
-                        <CopyText copyKey="landing.home.featured.copy" value={c.featured.copy} /> ▸
-                      </Link>
-                      <ContactTrigger className="ln-hire-link" prefill={c.featured.hireMessage.replace("{receta}", r.copy[locale].title)}>
-                        <CopyText copyKey="landing.home.featured.hire" value={c.featured.hire} />
-                      </ContactTrigger>
-                    </div>
-                  ) : null}
+                <li key={id}>
+                  <Link href={`${href("/servicios")}#${id}`} className="sv-tile" data-id={id} data-testid={`service-${id}`}>
+                    <span className="sa-wrap"><ServiceArt id={id} /></span>
+                    <span className="sv-tile-text">
+                      <CopyText as="h3" className="sv-tile-title" copyKey={`landing.home.services.items.${i}.title`} value={it.title} />
+                      <CopyText as="p" className="sv-tile-body" copyKey={`landing.home.services.items.${i}.body`} value={it.body} />
+                      <span className="sv-tile-more"><CopyText copyKey="landing.home.services.more" value={c.services.more} /> ▸</span>
+                    </span>
+                  </Link>
                 </li>
               );
             })}
           </ul>
-        </section>
-
-        <section className="ln-section ln-ideas" aria-labelledby="ln-ideas">
-          <h2 id="ln-ideas" className="ln-h2"><CopyText copyKey="landing.home.ideas.title" value={c.ideas.title} /></h2>
-          <CopyText as="p" className="ln-body" copyKey="landing.home.ideas.body" value={c.ideas.body} />
-          <ul className="ln-ideas-list">
-            {c.ideas.items.map((x, i) => (
-              <li key={i}><CopyText copyKey={`landing.home.ideas.items.${i}`} value={x} /></li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="servicios" className="ln-section hm-anchor" aria-labelledby="ln-process">
-          <h2 id="ln-process" className="ln-h2"><CopyText copyKey="landing.home.process.title" value={c.process.title} /></h2>
-          <ol className="ln-steps">
-            {c.process.steps.map((step, i) => (
-              <li key={i} className="ln-step">
-                <span className="ln-step-n" aria-hidden>{i + 1}</span>
-                <CopyText as="h3" className="ln-step-title" copyKey={`landing.home.process.steps.${i}.title`} value={step.title} />
-                <CopyText as="p" className="ln-step-body" copyKey={`landing.home.process.steps.${i}.body`} value={step.body} />
-              </li>
-            ))}
-          </ol>
-          <CopyText as="p" className="ln-note ln-pay" copyKey="landing.home.process.pay" value={c.process.pay} />
-          <Link href={href("/servicios")} className="ln-textlink"><CopyText copyKey="landing.home.process.more" value={c.process.more} /> ▸</Link>
         </section>
 
         <section id="sobre-mi" className="ln-section hm-anchor" aria-labelledby="ln-about">
@@ -180,29 +129,14 @@ export function HomeView({ faq }: { faq: FaqItem[] }) {
               <Link href={href("/sobre-mi")} className="hm-more ln-btn-sm"><CopyText copyKey="landing.more.about.more" value={m.about.more} /> ▸</Link>
             </div>
           </div>
-        </section>
-
-        <section className="ln-section" aria-labelledby="ln-built">
-          <h2 id="ln-built" className="ln-h2"><CopyText copyKey="landing.home.built.title" value={c.built.title} /></h2>
-          <CopyText as="p" className="ln-note" copyKey="landing.home.built.note" value={c.built.note} />
-          <ul className="ln-built">
-            {c.built.items.map((it, i) => (
-              <li key={i} className="ln-built-item">
-                {BUILT_ART[i] ? <BuiltShot art={BUILT_ART[i]} locale={locale} /> : null}
-                <div className="ln-built-text">
-                  <CopyText as="p" className="ln-built-lead" copyKey={`landing.home.built.items.${i}.lead`} value={it.lead} />
-                  <CopyText as="h3" className="ln-built-title" copyKey={`landing.home.built.items.${i}.title`} value={it.title} />
-                  <CopyText as="p" className="ln-built-detail" copyKey={`landing.home.built.items.${i}.detail`} value={it.detail} />
-                </div>
-              </li>
+          <nav className="ln-explore" aria-label={c.explore.title}>
+            <CopyText as="span" className="ln-explore-title" copyKey="landing.home.explore.title" value={c.explore.title} />
+            {c.explore.items.map((it, i) => (
+              <Link key={it.to} href={href(it.to)} className="ln-explore-link">
+                <CopyText copyKey={`landing.home.explore.items.${i}.label`} value={it.label} /> ▸
+              </Link>
             ))}
-          </ul>
-          <Link href={href("/proyectos")} className="ln-textlink">{locale === "es" ? "Ver los proyectos" : "See the projects"} ▸</Link>
-        </section>
-
-        <section className="ln-section" aria-labelledby="ln-faq">
-          <h2 id="ln-faq" className="ln-h2"><CopyText copyKey="landing.home.faq.title" value={c.faq.title} /></h2>
-          <FaqList items={faq} />
+          </nav>
         </section>
 
         <section className="ln-closing" ref={closingRef}>

@@ -50,10 +50,12 @@ test("route map es <-> en is symmetric", () => {
 test("old service pages 301 to their section on /servicios, both languages", async () => {
   const { SERVICE_REDIRECTS } = await import("../src/lib/service-redirects.ts");
   const { SERVICE_SECTION_IDS } = await import("../src/content/services-copy.ts");
-  assert.equal(SERVICE_REDIRECTS.length, SERVICE_SECTION_IDS.length * 2);
+  assert.equal(SERVICE_REDIRECTS.length, 10);
   const map = Object.fromEntries(SERVICE_REDIRECTS);
-  assert.equal(map["/servicios/agentes-de-ia"], "/servicios#agentes-de-ia");
-  assert.equal(map["/en/services/ai-agents"], "/en/services#agentes-de-ia");
+  assert.equal(map["/servicios/agentes-de-ia"], "/servicios#agentes");
+  assert.equal(map["/en/services/ai-agents"], "/en/services#agentes");
+  assert.equal(map["/servicios/automatizar-whatsapp-y-mail"], "/servicios#automatizacion");
+  assert.equal(map["/en/services/whatsapp-and-email-automation"], "/en/services#automatizacion");
   for (const [, to] of SERVICE_REDIRECTS) assert.ok(SERVICE_SECTION_IDS.some((id) => to.endsWith(`#${id}`)), to);
   // Project ids and blog slugs under a segment without a sub-map stay as they are.
   assert.equal(esToEnPath("/proyectos/garpen"), "/en/projects/garpen");

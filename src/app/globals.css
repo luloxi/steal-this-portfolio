@@ -3176,6 +3176,8 @@
 }
 .cp-logout:hover, .cp-logout:focus-visible { opacity: 1; color: #a4503f; }
 .cp-logout:disabled { opacity: 0.35; }
+/* Light: 0.6 left the ENTRAR label at 4.3:1 (AA needs 4.5). */
+:root:not(.dark) .cp-logout:not(:disabled) { opacity: 0.75; }
 .ie-sheet-backdrop {
   position: fixed; inset: 0; z-index: 70;
   background: rgb(0 0 0 / 0.5);

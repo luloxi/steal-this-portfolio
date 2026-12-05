@@ -1,123 +1,97 @@
 import type { CSSProperties } from "react";
-import type { BuiltArt } from "@/content/home-copy";
-import type { Locale } from "@/i18n/types";
+import type { ServiceId } from "@/content/home-copy";
 
 const d = (n: number) => ({ ["--d" as string]: n }) as CSSProperties;
 
+type NotebookRow = { q: string; a: string; state: "ok" | "maybe" | "run" };
+
 /**
- * Hero flow: what comes in (meeting, email, receipt) -> LULOX -> you check (violet) -> where it lands.
- * Plain HTML so it reads without JS and stacks vertically on phones. It fades in once on load
- * (landing.css); under prefers-reduced-motion it is simply there.
+ * Hero figure: a page of the test notebook. Questions he researches, each with its answer.
+ * Plain HTML, readable without JS; the rows fade in once on load (service-art.css).
  */
-export function HeroFlow({ inputs, core, human, outputs, label }: { inputs: string[]; core: string; human: string; outputs: string[]; label: string }) {
+export function ResearchNotebook({ title, open, rows, label }: { title: string; open: string; rows: NotebookRow[]; label: string }) {
   return (
-    <figure className="ln-flow" aria-label={label}>
-      <ul className="ln-flow-col ln-flow-in">
-        {inputs.map((t, i) => (
-          <li key={i} className="ln-node" style={d(i)}>{t}</li>
+    <figure className="nb" aria-label={label}>
+      <figcaption className="nb-head">
+        <span className="nb-title">{title}</span>
+        <span className="nb-open"><i aria-hidden />{open}</span>
+      </figcaption>
+      <ol className="nb-rows">
+        {rows.map((r, i) => (
+          <li key={i} className={`nb-row is-${r.state}`} style={d(i)}>
+            <span className="nb-tag" aria-hidden>H{i + 1}</span>
+            <span className="nb-q">{r.q}</span>
+            <span className="nb-a"><i className="nb-mark" aria-hidden />{r.a}</span>
+          </li>
         ))}
-      </ul>
-      <span className="ln-flow-arrow" aria-hidden style={d(3)} />
-      <div className="ln-node ln-node-core" style={d(4)}>{core}</div>
-      <span className="ln-flow-arrow" aria-hidden style={d(5)} />
-      <div className="ln-node ln-node-human" style={d(6)}>{human}</div>
-      <span className="ln-flow-arrow" aria-hidden style={d(7)} />
-      <ul className="ln-flow-col ln-flow-out">
-        {outputs.map((t, i) => (
-          <li key={i} className="ln-node ln-node-out" style={d(8 + i)}>{t}</li>
-        ))}
-      </ul>
+      </ol>
     </figure>
   );
 }
 
-/** Mini flow of one case: chips with arrows that wrap on phones. `human` is the violet step. */
-export function FlowChips({ steps, human }: { steps: string[]; human: number }) {
-  return (
-    <ol className="ln-chips">
-      {steps.map((s, i) => (
-        <li key={i} className={i === human ? "ln-chip is-human" : "ln-chip"}><span className="ln-chip-label">{s}</span></li>
-      ))}
-    </ol>
-  );
-}
-
 /**
- * Small screens for "Cosas que ya armé". Illustrations with test data only:
- * no amounts, no accounts, no real names.
+ * One small animated motif per service, in plain SVG + CSS (no images, no JS):
+ * a compass that settles (advice), blocks linked by a chain with a coin that splits (blockchain, tokenization),
+ * a dot that walks a route and stops at a checkpoint for your OK (agents), and dominoes that tip one after another (automation).
+ * Decorative: aria-hidden. Under prefers-reduced-motion each one is a still drawing.
  */
-export function BuiltShot({ art, locale }: { art: BuiltArt; locale: Locale }) {
-  const es = locale === "es";
-  switch (art) {
-    case "receipt":
+export function ServiceArt({ id }: { id: ServiceId }) {
+  switch (id) {
+    case "asesoria-ia":
       return (
-        <div className="ln-shot" aria-hidden>
-          <div className="ln-shot-bar"><b>Tarask</b></div>
-          <div className="ln-shot-receipt">
-            <span className="ln-shot-paper"><i /><i /><i /><i className="is-short" /></span>
-            <span className="ln-shot-fields">
-              <span><em>{es ? "Comercio" : "Merchant"}</em>{es ? "Librería de prueba" : "Test bookshop"}</span>
-              <span><em>{es ? "Fecha" : "Date"}</em>{es ? "jueves" : "Thursday"}</span>
-              <span><em>{es ? "Estado" : "Status"}</em><strong className="ln-shot-ok">{es ? "Listo para revisar" : "Ready to check"}</strong></span>
-            </span>
-          </div>
-        </div>
+        <svg className="sa sa-ia" viewBox="0 0 160 110" aria-hidden focusable="false">
+          <circle className="sa-line" cx="80" cy="57" r="38" />
+          <circle className="sa-line sa-faint" cx="80" cy="57" r="30" />
+          <path className="sa-line" d="M80 15v6M80 93v6M38 57h-6M128 57h-6" />
+          <circle className="sa-target" cx="80" cy="8" r="3.2" />
+          <g className="sa-needle">
+            <path className="sa-fill-acc" d="M80 24l6.5 33H73.5z" />
+            <path className="sa-fill-ink" d="M80 90l6.5-33H73.5z" />
+          </g>
+          <circle className="sa-hub" cx="80" cy="57" r="4" />
+        </svg>
       );
-    case "summary":
+    case "blockchain-tokenizacion":
       return (
-        <div className="ln-shot" aria-hidden>
-          <div className="ln-shot-bar"><b>{es ? "Resumen nuevo" : "New summary"}</b><span>{es ? "hace 5 min" : "5 min ago"}</span></div>
-          <div className="ln-shot-mail">
-            <span className="ln-shot-title">{es ? "Video: Ideas para tu negocio" : "Video: Ideas for your business"}</span>
-            <span className="ln-shot-bullet">{es ? "Punto clave 1" : "Key point 1"}</span>
-            <span className="ln-shot-bullet">{es ? "Punto clave 2" : "Key point 2"}</span>
-            <span className="ln-shot-bullet">{es ? "Punto clave 3" : "Key point 3"}</span>
-          </div>
-        </div>
+        <svg className="sa sa-chain" viewBox="0 0 160 110" aria-hidden focusable="false">
+          <path className="sa-line" d="M46 30h16M98 30h16" />
+          <circle className="sa-pulse" r="3" cx="46" cy="30" />
+          {[8, 62, 116].map((x, i) => (
+            <g key={x} className="sa-block" style={d(i)}>
+              <rect className="sa-box" x={x} y="14" width="36" height="32" rx="6" />
+              <path className="sa-line sa-faint" d={`M${x + 8} 25h20M${x + 8} 31h14M${x + 8} 37h18`} />
+            </g>
+          ))}
+          <g className="sa-coin" transform="translate(80 80)">
+            <circle className="sa-line sa-faint" r="19" />
+            <path className="sa-q sa-q1" d="M0 0h-17a17 17 0 0 1 17-17z" />
+            <path className="sa-q sa-q2" d="M0 0v-17a17 17 0 0 1 17 17z" />
+            <path className="sa-q sa-q3" d="M0 0h17a17 17 0 0 1-17 17z" />
+            <path className="sa-q sa-q4" d="M0 0v17a17 17 0 0 1-17-17z" />
+          </g>
+        </svg>
       );
-    case "outings":
+    case "agentes":
       return (
-        <div className="ln-shot" aria-hidden>
-          <div className="ln-shot-bar"><b>{es ? "Planes del finde" : "Weekend plans"}</b><span>{es ? "jueves" : "Thursday"}</span></div>
-          <div className="ln-shot-list">
-            <span><i className="ln-dot" />{es ? "Feria en una plaza cercana" : "Market at a nearby square"}</span>
-            <span><i className="ln-dot" />{es ? "Cine al aire libre" : "Open-air cinema"}</span>
-            <span><i className="ln-dot" />{es ? "Muestra gratis" : "Free exhibition"}</span>
-          </div>
-        </div>
+        <svg className="sa sa-agent" viewBox="0 0 160 110" aria-hidden focusable="false">
+          <path className="sa-line sa-dash" d="M20 80C42 80 54 48 80 48s38 32 60 32" />
+          <rect className="sa-box" x="4" y="71" width="26" height="18" rx="4" />
+          <path className="sa-line sa-faint" d="M10 77h14M10 83h9" />
+          <circle className="sa-ring-ok" cx="80" cy="48" r="10" />
+          <path className="sa-check" d="M75 48l4 4 7-8" />
+          <circle className="sa-box" cx="142" cy="80" r="9" />
+          <path className="sa-line sa-faint" d="M138 80l3 3 5-6" />
+          <circle className="sa-dot" r="5" />
+        </svg>
       );
-    case "garpen":
+    case "automatizacion":
       return (
-        <div className="ln-shot" aria-hidden>
-          <div className="ln-shot-bar"><b>Garpen</b><span>{es ? "Agenda" : "Agenda"}</span></div>
-          <div className="ln-shot-list">
-            <span><i className="ln-dot is-hot" />{es ? "Llamar a Cliente A" : "Call Client A"}</span>
-            <span><i className="ln-dot is-warm" />{es ? "Mandar propuesta" : "Send proposal"}</span>
-            <span><i className="ln-dot is-ok" />{es ? "Seguimiento" : "Follow-up"}</span>
-          </div>
-        </div>
-      );
-    case "malito":
-      return (
-        <div className="ln-shot" aria-hidden>
-          <div className="ln-shot-bar"><b>Malito</b><span>{es ? "Boletín" : "Newsletter"}</span></div>
-          <div className="ln-shot-mail">
-            <span className="ln-shot-title">{es ? "Novedades de noviembre" : "November news"}</span>
-            <span className="ln-shot-line" />
-            <span className="ln-shot-line is-short" />
-            <span className="ln-shot-wait">{es ? "Espera tu OK" : "Waiting for your OK"}</span>
-          </div>
-        </div>
-      );
-    case "agents":
-      return (
-        <div className="ln-shot" aria-hidden>
-          <div className="ln-shot-bar"><b>{es ? "Agentes" : "Agents"}</b></div>
-          <div className="ln-shot-chat">
-            <span className="ln-bubble">{es ? "Borrador del post listo." : "Post draft ready."}</span>
-            <span className="ln-bubble is-me">{es ? "Dale, publicalo." : "Go ahead, post it."}</span>
-          </div>
-        </div>
+        <svg className="sa sa-auto" viewBox="0 0 160 110" aria-hidden focusable="false">
+          <path className="sa-line" d="M8 92h144" />
+          {Array.from({ length: 8 }, (_, i) => (
+            <rect key={i} className={i === 0 ? "sa-dom sa-dom-first" : "sa-dom"} style={d(i)} x={14 + i * 17} y="56" width="8" height="36" rx="2" />
+          ))}
+        </svg>
       );
   }
 }

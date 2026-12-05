@@ -9,7 +9,7 @@ import { getSiteOrder } from "@/lib/site-order";
 import type { Locale } from "@/i18n/types";
 
 /** Last real content change of the code-driven pages (bump when their copy changes). */
-const PAGES_UPDATED = new Date("2026-11-26T00:00:00-03:00");
+const PAGES_UPDATED = new Date("2026-12-05T00:00:00-03:00");
 
 /** projects.updated_at by id (read only). Empty when D1 is unavailable. */
 async function projectUpdates(): Promise<Map<string, string>> {

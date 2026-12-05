@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { HomeView } from "@/components/views/home-view";
-import { homeCopy, withExtraFaq } from "@/content/home-copy";
+import { homeCopy } from "@/content/home-copy";
 import { servicesCopy } from "@/content/services-copy";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getRequestLocale } from "@/lib/prefs";
 import { pathPair } from "@/lib/routes";
-import { faqLd, personLd, serviceLd, websiteLd } from "@/lib/seo";
+import { personLd, serviceLd, websiteLd } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/site-settings-db";
-import { getFaq } from "@/lib/faq-db";
 import "./home.css";
 import "./showcase.css";
 import "./landing.css";
+import "./service-art.css";
 
 /** Home share card: fixed service pitch (not the D1 site description). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,37 +27,32 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const JOB_TITLE = {
-  es: "Consultor en automatización con IA",
-  en: "AI automation consultant",
+  es: "Researcher en IA y blockchain",
+  en: "AI and blockchain researcher",
 } as const;
 const KNOWS_ABOUT = {
-  es: ["Automatización de procesos", "Agentes de IA", "Grok", "Grok Bot", "Hermes", "n8n", "CRM a medida", "Herramientas internas", "Next.js", "Cloudflare"],
-  en: ["Process automation", "AI agents", "Grok", "Grok Bot", "Hermes", "n8n", "Custom CRM", "Internal tools", "Next.js", "Cloudflare"],
+  es: ["Inteligencia artificial", "Blockchain", "Tokenización", "Agentes de IA", "Automatización de procesos", "Asesoría en IA", "Finanzas descentralizadas", "Herramientas internas"],
+  en: ["Artificial intelligence", "Blockchain", "Tokenization", "AI agents", "Process automation", "AI advisory", "Decentralized finance", "Internal tools"],
 } as const;
 
 /**
- * Landing: hero, two paths (copy a recipe / done for you), featured recipes,
- * more ideas, how it works if you hire, about, things built, FAQ, closing CTA.
- * Projects, blog and the full story live on their own pages.
+ * Landing: researcher hero, the four services (each with its own animated motif), a short Sobre mí,
+ * links to projects, blog and recipes, closing CTA. The detail and the FAQ live on /servicios.
  */
 export default async function HomePage() {
   const locale = await getRequestLocale();
-  const [settings, saved] = await Promise.all([getSiteSettings(), getFaq(locale)]);
+  const settings = await getSiteSettings();
   const c = homeCopy[locale];
-  // The saved FAQ keeps its order; the recipe questions from code go first until it has them.
-  const faq = withExtraFaq(saved, c.faq.extra);
-  // The saved FAQ list (D1 landing_faq, else the code seed): the page and the schema show the same thing.
   const svc = servicesCopy[locale];
   const graph = [
     personLd(settings, locale, JOB_TITLE[locale], [...KNOWS_ABOUT[locale]]),
     websiteLd(settings, locale, c.meta.description),
     serviceLd(settings, locale, { name: svc.title, description: c.meta.description, offers: svc.offers }),
-    faqLd(faq),
   ];
   return (
     <>
       <JsonLd graph={graph} />
-      <HomeView faq={faq} />
+      <HomeView />
     </>
   );
 }

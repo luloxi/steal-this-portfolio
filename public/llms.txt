@@ -1,17 +1,19 @@
 # Lulox (Luciano Oliva Bianco)
 
-> Luciano Oliva Bianco ("Lulox") helps people and small businesses get their repetitive work done on its own. Most of what you do online and on your computer can be automated today; the site offers two paths: copy a free recipe yourself, or get it done for you. Based in Buenos Aires, Argentina; works remotely with Latin America and worldwide, in Spanish or English. X: @LuloxDev. Site in Spanish at the root and in English under /en.
+> Luciano Oliva Bianco ("Lulox") is a researcher in AI and blockchain. He tests what is new, then advises and helps people and businesses put it to work. Four services: AI advisory, blockchain and tokenization, agents, and automation. Based in Buenos Aires, Argentina; works remotely with Latin America and worldwide, in Spanish or English. X: @LuloxDev. Site in Spanish at the root and in English under /en.
 
-Lo repetitivo se hace solo. Vos, a lo que te importa. (The repetitive stuff runs itself. You get back to what matters.)
+Investigo IA y blockchain para que trabajen a tu favor. (I research AI and blockchain so they work in your favor.)
 
-## Path 1: copy it yourself (free recipes)
+## Services
 
-- [Recetas gratis](https://lulox.com.ar/recetas) (English: https://lulox.com.ar/en/recipes): free do-it-yourself recipes. Each one says what you get, what you need (Grok, Grok Bot or Hermes), a short prompt to copy and three setup steps: from the meeting to the client file, costs and payments per client with no typing, the Monday summary, and your own newsletter. Every recipe also offers to get it working for you.
-
-## Path 2: done for you
-
-- [Hecho para vos](https://lulox.com.ar/servicios) (English: https://lulox.com.ar/en/services): AI assistants, tasks that run themselves, a custom CRM, assistants in the apps you already use, and WhatsApp and email under control. The old one-per-need pages (/servicios/agentes-de-ia, /servicios/automatizacion-de-procesos, /servicios/crm-a-medida, /servicios/grok-bot, /servicios/automatizar-whatsapp-y-mail and their /en/services equivalents) redirect to sections of this page.
-- How it works: 1) you share which tasks eat your time, 2) within a day you get a plan with a quote, 3) you use it with the tools you already have. Nothing goes out without your OK. 50% to start and 50% once you are using it. No public price list.
+- [Servicios](https://lulox.com.ar/servicios) (English: https://lulox.com.ar/en/services): the four services, each with its own anchor.
+  - AI advisory (#asesoria-ia): where AI really saves you hours, what to try first and what to skip, with a written plan.
+  - Blockchain and tokenization (#blockchain-tokenizacion): whether it fits your project, what can be tokenized and what to sort out first.
+  - Agents (#agentes): helpers that do whole tasks with narrow permissions and your OK before anything goes out.
+  - Automation (#automatizacion): repetitive work that runs on its own with the tools you already use, WhatsApp and email under control included.
+- The old one-per-need pages (/servicios/agentes-de-ia, /servicios/automatizacion-de-procesos, /servicios/crm-a-medida, /servicios/grok-bot, /servicios/automatizar-whatsapp-y-mail and their /en/services equivalents) redirect to the closest of the four.
+- [Recetas gratis](https://lulox.com.ar/recetas) (English: https://lulox.com.ar/en/recipes): free do-it-yourself recipes. Each one says what you get, what you need (Grok, Grok Bot or Hermes), a short prompt to copy and three setup steps. Every recipe also offers to get it working for you.
+- How it works: 1) you tell him what you want to achieve or what eats your time, 2) within a day you get a proposal with a quote, 3) you put it to work together. Nothing goes out without your OK. 50% to start and 50% on delivery. No public price list.
 - [Contact / Contacto](https://lulox.com.ar/contacto): send a message (name, email, message up to 1000 characters) or book a video call.
 
 ## Featured projects (each with a short demo video recorded with test data)

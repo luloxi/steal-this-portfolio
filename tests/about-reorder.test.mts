@@ -43,7 +43,7 @@ test("moveBlock: records swap places, two stories ask for a body swap", () => {
 test("landing texts are editable keys with code fallback, both languages", () => {
   for (const loc of ["es", "en"] as const) {
     const keys = flattenCopy({ landing: landingCopy(loc) });
-    for (const k of ["landing.home.hero.title", "landing.home.hero.lead", "landing.home.paths.diy.title", "landing.home.process.steps.0.title", "landing.home.featured.items.2.solves", "landing.home.faq.items.0.q", "landing.more.about.body", "landing.home.end.title"]) {
+    for (const k of ["landing.home.hero.title", "landing.home.hero.lead", "landing.home.hero.kicker", "landing.home.services.items.1.title", "landing.home.explore.items.0.label", "landing.home.faq.items.0.q", "landing.more.about.body", "landing.home.end.title"]) {
       assert.ok(k in keys, `${loc} ${k}`);
     }
     // SEO meta stays in code.
