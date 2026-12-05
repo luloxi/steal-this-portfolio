@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { CopyText } from "@/components/copy-text";
+import { markNewsletterDone } from "@/lib/newsletter-prompt";
 import { useLocale } from "@/i18n/locale-provider";
 
 /** Malito list for this site. The endpoint allows CORS only for lulox.com.ar and asks the subscriber to confirm by email. */
@@ -10,7 +11,7 @@ const ENDPOINT = "https://malito.lulox.com.ar/b/s/portfolio";
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "ok" | "error"; text: string };
 
 /** One field and one button. The result stays in view above the mobile keyboard. */
-export function NewsletterForm() {
+export function NewsletterForm({ compact, onSubscribed }: { compact?: boolean; onSubscribed?: () => void } = {}) {
   const { locale, landing } = useLocale();
   const n = landing.home.newsletter;
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -38,9 +39,11 @@ export function NewsletterForm() {
       });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (data?.ok) {
+        markNewsletterDone();
         setState({ kind: "ok", text: n.ok });
         if (input.current) input.current.value = "";
         input.current?.blur();
+        onSubscribed?.();
       } else if (data?.error === "invalid") setState({ kind: "error", text: n.invalid });
       else if (data?.error === "rate_limited") setState({ kind: "error", text: n.limit });
       else setState({ kind: "error", text: n.error });
@@ -51,8 +54,8 @@ export function NewsletterForm() {
   }
 
   return (
-    <form className="nl-form" onSubmit={submit} noValidate data-testid="newsletter-form">
-      <CopyText as="p" className="nl-title" copyKey="landing.home.newsletter.title" value={n.title} />
+    <form className={`nl-form${compact ? " is-compact" : ""}`} onSubmit={submit} noValidate data-testid="newsletter-form">
+      {compact ? null : <CopyText as="p" className="nl-title" copyKey="landing.home.newsletter.title" value={n.title} />}
       <div className="nl-row">
         <input
           ref={input}

@@ -1,0 +1,12 @@
+/* Newsletter suggestion modal: compact card, not a full-screen takeover. */
+.nlm-backdrop { position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; padding:12px 12px max(12px, env(safe-area-inset-bottom)); background:color-mix(in oklab, #000 28%, transparent); }
+.nlm-dialog { position:relative; width:min(22.5rem, 100%); margin-bottom:8px; padding:1.1rem 1.1rem 1rem; background:var(--ln-card, var(--background)); color:var(--ln-ink, var(--foreground)); border:1px solid var(--ln-line, color-mix(in oklab, var(--foreground) 14%, transparent)); border-radius:1rem; box-shadow:0 12px 40px color-mix(in oklab, #000 18%, transparent); text-align:center; }
+.nlm-icon { display:block; margin:2px auto 8px; color:var(--ln-human, var(--accent)); }
+.nlm-title { margin:0 0 .7rem; font-size:1.05rem; font-weight:600; letter-spacing:-.02em; }
+.nlm-close { position:absolute; top:6px; right:6px; width:2.5rem; height:2.5rem; border:0; background:transparent; color:inherit; font-size:1.5rem; line-height:1; cursor:pointer; }
+.nlm-check { display:flex; align-items:center; justify-content:center; gap:.45rem; margin:.65rem 0 0; font-size:.88rem; color:var(--ln-muted, color-mix(in oklab, var(--foreground) 70%, transparent)); cursor:pointer; }
+.nlm-check input { width:1.05rem; height:1.05rem; accent-color:var(--ln-human, var(--accent)); cursor:pointer; }
+.nlm-dialog .nl-form { width:100%; }
+.nlm-dialog .nl-form.is-compact { gap:.4rem; }
+@media (min-width:720px) { .nlm-backdrop { align-items:center; padding:24px; } .nlm-dialog { margin-bottom:0; } }
+@media (prefers-reduced-motion: reduce) { .nlm-backdrop, .nlm-dialog { transition:none; animation:none; } }

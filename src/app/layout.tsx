@@ -12,6 +12,7 @@ import { SiteOrderProvider } from "@/components/site-order-context";
 import { AdminPanel } from "@/components/admin-panel";
 import { SiteSettingsProvider } from "@/components/site-settings-context";
 import { ContactModalProvider } from "@/components/contact-modal";
+import { NewsletterPrompt } from "@/components/newsletter-modal";
 import { getSiteOrder } from "@/lib/site-order";
 import { PREFS_HEAD_SCRIPT } from "@/lib/prefs-shared";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -23,6 +24,7 @@ import { localizedOgImage } from "@/lib/seo";
 import "./globals.css";
 import "./buttons.css";
 import "./contact-modal.css";
+import "./newsletter.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -160,6 +162,7 @@ export default async function RootLayout({
                   <SiteOrderProvider initial={order}>
                     <div className="relative z-10">{children}</div>
                     {isAdmin ? <AdminPanel projectLabels={projectLabels} /> : null}
+                    <NewsletterPrompt />
                   </SiteOrderProvider>
                 </AdminProvider>
               </ContactModalProvider>

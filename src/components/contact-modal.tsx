@@ -25,6 +25,7 @@ type ContactModalApi = {
   /** With a prefill, it opens straight on the message form with that text written. */
   open: (prefill?: string) => void;
   close: () => void;
+  isOpen: boolean;
 };
 
 const ContactModalContext = createContext<ContactModalApi | null>(null);
@@ -33,6 +34,10 @@ export function useContactModal(): ContactModalApi {
   const ctx = useContext(ContactModalContext);
   if (!ctx) throw new Error("useContactModal must be used within ContactModalProvider");
   return ctx;
+}
+
+export function useContactModalIsOpen(): boolean {
+  return useContext(ContactModalContext)?.isOpen === true;
 }
 
 function useContactModalOptional(): ContactModalApi | null {
@@ -100,7 +105,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     setOpen(false);
   }, [pathname]);
   return (
-    <ContactModalContext.Provider value={{ open: openModal, close }}>
+    <ContactModalContext.Provider value={{ open: openModal, close, isOpen: open }}>
       {children}
       {open ? <ContactModal step={step} setStep={setStep} onClose={close} prefill={prefill} /> : null}
     </ContactModalContext.Provider>
