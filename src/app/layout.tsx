@@ -124,7 +124,7 @@ export default async function RootLayout({
     getSiteOrder(),
     getSiteSettings(),
   ]);
-  // Admin = allowlisted Google account; any other session is a plain user (referrals only).
+  // Admin = allowlisted Google account; any other session is a plain user (the referrals panel, when that program is on).
   const isAdmin = viewer?.isAdmin === true;
   // The owner edits from what is in D1 right now; visitors read the cached copy (up to a minute old).
   const overrides = isAdmin ? await getCopyOverrides(true) : cachedOverrides;

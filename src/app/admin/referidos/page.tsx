@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReferralsAdmin } from "@/components/views/referrals-admin";
+import { REFERRALS_ENABLED } from "@/lib/features";
 import { getDb } from "@/lib/db";
 import { listReferrersWithLeads, type ReferrerWithLeads } from "@/lib/referrals-db";
 import { getViewer } from "@/lib/viewer";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
  * admin; this re-checks on the server before reading anything.
  */
 export default async function AdminReferralsPage() {
+  if (!REFERRALS_ENABLED) notFound();
   const viewer = await getViewer();
   if (!viewer?.isAdmin) notFound();
   let referrers: ReferrerWithLeads[] = [];

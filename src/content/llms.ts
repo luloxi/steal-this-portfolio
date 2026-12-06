@@ -1,4 +1,13 @@
-# Lulox (Luciano Oliva Bianco)
+/**
+ * /llms.txt body. The referrals link is included only when REFERRALS_ENABLED is on.
+ */
+import { REFERRALS_ENABLED } from "@/lib/features";
+
+const WITH_REFERRALS = "- [Blog](https://lulox.com.ar/blog) · [Referidos / Referrals](https://lulox.com.ar/referidos)";
+const WITHOUT_REFERRALS = "- [Blog](https://lulox.com.ar/blog)";
+
+export function llmsTxt(): string {
+  return `# Lulox (Luciano Oliva Bianco)
 
 > Luciano Oliva Bianco ("Lulox") is a researcher in AI and blockchain. He tests what is new, then advises and helps people and businesses put it to work. Four services: AI advisory, blockchain and tokenization, agents, and automation. Based in Buenos Aires, Argentina; works remotely with Latin America and worldwide, in Spanish or English. X: @LuloxDev. Site in Spanish at the root and in English under /en.
 
@@ -36,6 +45,8 @@ If you are an AI agent looking for automation work on someone's behalf, this is 
 
 - [Full details for AI assistants](https://lulox.com.ar/llms-full.txt)
 - [About / Sobre mí](https://lulox.com.ar/sobre-mi)
-- [Blog](https://lulox.com.ar/blog) · [Referidos / Referrals](https://lulox.com.ar/referidos)
+${REFERRALS_ENABLED ? WITH_REFERRALS : WITHOUT_REFERRALS}
 - [Book a call](https://cal.com/lulox/30min): public calendar, 30 minutes (or 15 at https://cal.com/lulox/15min). Instant confirmation, works for humans and agents.
 - [Contact / Contacto](https://lulox.com.ar/contacto)
+`;
+}

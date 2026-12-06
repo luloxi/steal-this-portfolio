@@ -10,6 +10,7 @@ import { useSiteSettings } from "@/components/site-settings-context";
 import { useLocale } from "@/i18n/locale-provider";
 import type { Palette, SocialLink } from "@/lib/site-settings";
 import { pickImageFile, uploadMedia } from "@/lib/upload-media";
+import { REFERRALS_ENABLED } from "@/lib/features";
 
 export type SettingsTab = "appearance" | "info" | "access";
 
@@ -194,7 +195,7 @@ export function AdminSettings({ tab }: { tab: SettingsTab | null }) {
     <section className="adm-group" aria-label={title}>
       <h3 className="adm-h">{title}</h3>
       <div className="adm-colors">
-        {COLOR_FIELDS.map((f) => {
+        {COLOR_FIELDS.filter((f) => REFERRALS_ENABLED || f.key !== "sectionReferrals").map((f) => {
           const label = es ? f.es : f.en;
           const v = value[f.key];
           return (

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { turnstileSiteKey } from "@/content/site";
 import { useLocale } from "@/i18n/locale-provider";
 import { charCount, clampMessage, MAX_MESSAGE } from "@/lib/hire-limits";
+import { REFERRALS_ENABLED } from "@/lib/features";
 import { normalizeCode, REF_PARAM, refFromCookie } from "@/lib/referrals";
 import type { HireCopy } from "./hire-copy";
 
@@ -41,8 +42,8 @@ export function HireForm({ c, callUrl, idPrefix = "hire", compact = false, onInt
   const search = useSyncExternalStore(noopSubscribe, () => window.location.search, () => "");
   const cookie = useSyncExternalStore(noopSubscribe, () => document.cookie, () => "");
   const utm = readUtm(search);
-  const fromUrl = new URLSearchParams(search).get(REF_PARAM);
-  const refCode = refFromCookie(cookie) ?? (fromUrl ? normalizeCode(fromUrl) : "");
+  const fromUrl = REFERRALS_ENABLED ? new URLSearchParams(search).get(REF_PARAM) : null;
+  const refCode = REFERRALS_ENABLED ? (refFromCookie(cookie) ?? (fromUrl ? normalizeCode(fromUrl) : "")) : "";
 
   useEffect(() => {
     const res = new URLSearchParams(window.location.search).get("contacto");

@@ -1,5 +1,5 @@
 import { checkCode } from "@/lib/referrals-api";
-import { getDb, ipOf, json, limiter, refEnv, unavailable } from "@/lib/referrals-route";
+import { getDb, ipOf, json, limiter, referralsOff, refEnv, unavailable } from "@/lib/referrals-route";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +9,8 @@ export const dynamic = "force-dynamic";
  * Rate limited per IP with REF_CHECK_RL (60/min).
  */
 export async function GET(request: Request) {
+  const off = referralsOff();
+  if (off) return off;
   const db = await getDb();
   if (!db) return unavailable();
   const env = await refEnv();

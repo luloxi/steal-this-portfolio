@@ -225,6 +225,7 @@ test("hire form: valid active code is attributed, stored with the utm tags and a
   const deps = {
     findReferrer: (c: string) => getActiveReferrer(db, c),
     saveLead: (l: Parameters<typeof insertLead>[1]) => insertLead(db, l),
+    referralsEnabled: true,
   };
   const base = { name: "Cliente", email: "cli@example.com", message: "Hola", turnstileToken: "t", utm: { utm_source: "ig" } };
   const r = await handleHireContact({ ...base, refCode: " ANA " }, env, "1.1.1.1", deps);
@@ -246,4 +247,32 @@ test("hire form: valid active code is attributed, stored with the utm tags and a
   // A D1 failure never blocks the message.
   const r3 = await handleHireContact(base, env, "x", { saveLead: async () => { throw new Error("d1 down"); } });
   assert.equal(r3.status, 200);
+});
+
+test("when the referrals program is off, a ref code does not block contact and is not attributed", async () => {
+  const db = fresh();
+  await signup(ANA, { name: "Ana Pérez", code: "ana" }, { db });
+  const sent: { text: string; html: string }[] = [];
+  const env = {
+    TURNSTILE_SECRET_KEY: "s",
+    RESEND_API_KEY: "test-key",
+    fetch: (async (u: string, init: RequestInit) => {
+      if (String(u).includes("siteverify")) return Response.json({ success: true });
+      sent.push(JSON.parse(String(init.body)));
+      return new Response("{}");
+    }) as unknown as typeof fetch,
+  };
+  const r = await handleHireContact(
+    { name: "Cliente", email: "cli@example.com", message: "Hola", turnstileToken: "t", refCode: "ana", utm: { utm_source: "ig" } },
+    env,
+    "1.1.1.1",
+    {
+      findReferrer: (c: string) => getActiveReferrer(db, c),
+      saveLead: (l: Parameters<typeof insertLead>[1]) => insertLead(db, l),
+      referralsEnabled: false,
+    },
+  );
+  assert.deepEqual(r, { status: 200, body: { ok: true } });
+  assert.doesNotMatch(sent[0].text, /Referido por/);
+  assert.equal(db.raw.prepare("SELECT ref_code FROM hire_leads").get()!.ref_code, null);
 });

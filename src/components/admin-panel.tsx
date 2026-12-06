@@ -8,6 +8,7 @@ import { useSiteOrder } from "@/components/site-order-context";
 import { Tip } from "@/components/tip";
 import { sections as sectionCatalog } from "@/content/site";
 import { useLocale } from "@/i18n/locale-provider";
+import { REFERRALS_ENABLED } from "@/lib/features";
 import { defaultOrder, moveItem, SECTION_KEYS, type OrderItem, type OrderKind, type SectionKey } from "@/lib/site-sections";
 import { useRouter } from "next/navigation";
 
@@ -155,7 +156,7 @@ function PanelBody({ projectLabels, onClose }: { projectLabels: Labels; onClose:
               <section className="adm-group" aria-label={es ? "Páginas" : "Pages"}>
                 <h3 className="adm-h">{es ? "Páginas" : "Pages"}</h3>
                 <ul className="adm-list" aria-label={es ? "Páginas" : "Pages"}>
-                  {sections.map((s, i) => row("sections", sections, i, sectionLabel(s.key), href(sectionHref[s.key] ?? "/")))}
+                  {sections.map((s, i) => (REFERRALS_ENABLED || s.key !== "referrals") ? row("sections", sections, i, sectionLabel(s.key), href(sectionHref[s.key] ?? "/")) : null)}
                 </ul>
               </section>
               <section className="adm-group" aria-label={es ? "Proyectos" : "Projects"}>

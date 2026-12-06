@@ -11,6 +11,7 @@ import { GitHubIcon, InstagramBrandIcon, LinkedInIcon, TelegramIcon, XIcon } fro
 import { useSiteSettings } from "@/components/site-settings-context";
 import { SERVICE_IDS } from "@/content/home-copy";
 import { useLocale } from "@/i18n/locale-provider";
+import { REFERRALS_ENABLED } from "@/lib/features";
 
 const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
   x: XIcon,
@@ -162,7 +163,7 @@ export function HomeView() {
           <Link href={href("/servicios")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.services" value={c.footer.services} /></Link>
           <Link href={href("/proyectos")} className="hm-footer-blog">{t.sections.projects}</Link>
           <Link href={href("/blog")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.blog" value={c.footer.blog} /></Link>
-          <Link href={href("/referidos")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.referrals" value={c.footer.referrals} /></Link>
+          {REFERRALS_ENABLED ? <Link href={href("/referidos")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.referrals" value={c.footer.referrals} /></Link> : null}
           {socials.map((s) => {
             const Icon = socialIcons[s.id];
             return (

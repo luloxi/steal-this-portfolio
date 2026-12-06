@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { ReferralsView } from "@/components/views/referrals-view";
+import { REFERRALS_ENABLED } from "@/lib/features";
 import { getDb } from "@/lib/db";
 import { shareLinks } from "@/lib/referrals";
 import { getMyReferral, type MyReferral } from "@/lib/referrals-db";
@@ -13,6 +15,7 @@ export const dynamic = "force-dynamic";
  * (looked up by the session's user id on the server).
  */
 export default async function ReferralsPage() {
+  if (!REFERRALS_ENABLED) notFound();
   const [viewer, settings] = await Promise.all([getViewer(), getSiteSettings()]);
   let mine: MyReferral | null = null;
   if (viewer) {

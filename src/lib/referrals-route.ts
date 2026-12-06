@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getDb } from "@/lib/db";
+import { REFERRALS_ENABLED } from "@/lib/features";
 import type { ApiResult } from "@/lib/referrals-api";
 
 type RL = { limit: (o: { key: string }) => Promise<{ success: boolean }> };
@@ -9,6 +10,8 @@ export type RefEnv = { CONTACT_RL?: RL; REF_CHECK_RL?: RL };
 
 export const json = (r: ApiResult) => NextResponse.json(r.body, { status: r.status, headers: { "Cache-Control": "no-store" } });
 export const unavailable = () => json({ status: 503, body: { error: "not_configured" } });
+/** 404 when the referrals program is off. The code and D1 tables stay in place. */
+export const referralsOff = () => (REFERRALS_ENABLED ? null : json({ status: 404, body: { error: "not_found" } }));
 
 export async function refEnv(): Promise<RefEnv> {
   try {

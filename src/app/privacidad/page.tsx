@@ -1,20 +1,28 @@
 import { PageShell } from "@/components/page-shell";
 
 import { pageMetadata } from "@/lib/page-metadata";
+import { REFERRALS_ENABLED } from "@/lib/features";
 import { getRequestLocale } from "@/lib/prefs";
 import { getSiteSettings } from "@/lib/site-settings-db";
 
+const META_ON = {
+  es: { title: "Privacidad", description: "Cómo maneja los datos este sitio: visitas sin cookies, login con Google para el programa de referidos." },
+  en: { title: "Privacy", description: "How this site handles data: cookieless visit counts, Google sign-in for the referral program." },
+} as const;
+
+const META_OFF = {
+  es: { title: "Privacidad", description: "Cómo maneja los datos este sitio: visitas sin cookies." },
+  en: { title: "Privacy", description: "How this site handles data: cookieless visit counts." },
+} as const;
+
 export function generateMetadata() {
-  return pageMetadata("/privacidad", {
-    es: { title: "Privacidad", description: "Cómo maneja los datos este sitio: visitas sin cookies, login con Google para el programa de referidos." },
-    en: { title: "Privacy", description: "How this site handles data: cookieless visit counts, Google sign-in for the referral program." },
-  });
+  return pageMetadata("/privacidad", REFERRALS_ENABLED ? META_ON : META_OFF);
 }
 
-const TEXT = {
+const TEXT_ON = {
   es: {
     title: "Privacidad",
-    intro: (host: string, name: string) => `${host} es el sitio personal de ${name}. Esta página explica qué datos usa el sitio. Última actualización: 25 de noviembre de 2026.`,
+    intro: (host: string, name: string) => `${host} es el sitio personal de ${name}. Esta página explica qué datos usa el sitio. Última actualización: 5 de diciembre de 2026.`,
     blocks: [
       ["Visitantes.", "Podés leer todo el sitio sin cuenta. No hay publicidad ni cookies de terceros, y no vendemos ni compartimos datos personales con nadie."],
       ["Visitas.", "Para saber de dónde llegan las visitas usamos Cloudflare Web Analytics (sin cookies) y un contador propio, también sin cookies: guarda el día, la página, el origen (parámetros utm o el sitio que te mandó) y el país. No guardamos tu IP ni un identificador tuyo."],
@@ -28,7 +36,7 @@ const TEXT = {
   },
   en: {
     title: "Privacy",
-    intro: (host: string, name: string) => `${host} is the personal site of ${name}. This page explains what data the site uses. Last updated: November 25, 2026.`,
+    intro: (host: string, name: string) => `${host} is the personal site of ${name}. This page explains what data the site uses. Last updated: December 5, 2026.`,
     blocks: [
       ["Visitors.", "You can read everything on this site without an account. We don't run ads or third-party cookies, and we don't sell or share personal data with anyone."],
       ["Visits.", "To see where visits come from we use Cloudflare Web Analytics (cookieless) and a first-party counter, also cookieless: it stores the day, the page, the source (utm parameters or the site that referred you) and the country. We do not store your IP or an identifier for you."],
@@ -42,10 +50,39 @@ const TEXT = {
   },
 } as const;
 
+const TEXT_OFF = {
+  es: {
+    title: "Privacidad",
+    intro: (host: string, name: string) => `${host} es el sitio personal de ${name}. Esta página explica qué datos usa el sitio. Última actualización: 5 de diciembre de 2026.`,
+    blocks: [
+      ["Visitantes.", "Podés leer todo el sitio sin cuenta. No hay publicidad ni cookies de terceros, y no vendemos ni compartimos datos personales con nadie."],
+      ["Visitas.", "Para saber de dónde llegan las visitas usamos Cloudflare Web Analytics (sin cookies) y un contador propio, también sin cookies: guarda el día, la página, el origen (parámetros utm o el sitio que te mandó) y el país. No guardamos tu IP ni un identificador tuyo."],
+      ["Ingreso con Google.", "Hay un ingreso con Google. El sitio recibe el nombre, el email y la foto de perfil de tu cuenta y los guarda para tu sesión. Editar el sitio queda reservado al dueño."],
+      ["Formulario de contacto.", "Cuando mandás un mensaje desde Contacto o el formulario del sitio, guardamos tu nombre, tu email, el mensaje y los parámetros utm de la visita, para poder responderte."],
+      ["Cookies.", "El sitio usa unas pocas cookies propias, sin seguimiento: lulox-locale y lulox-theme recuerdan el idioma y el tema que elegiste. Si ingresás, se suma la cookie de sesión de Better Auth, necesaria para que sigas logueado, y el admin tiene además lulox-edit-mode, que recuerda si el modo edición está activado. Esas cookies no se usan para medir visitas."],
+      ["Hosting.", "El sitio corre en Cloudflare, que procesa datos estándar de cada pedido (como la dirección IP) para servir y proteger el sitio, bajo su propia política de privacidad."],
+      ["Contacto.", "Preguntas o pedidos de borrado:"],
+    ],
+  },
+  en: {
+    title: "Privacy",
+    intro: (host: string, name: string) => `${host} is the personal site of ${name}. This page explains what data the site uses. Last updated: December 5, 2026.`,
+    blocks: [
+      ["Visitors.", "You can read everything on this site without an account. We don't run ads or third-party cookies, and we don't sell or share personal data with anyone."],
+      ["Visits.", "To see where visits come from we use Cloudflare Web Analytics (cookieless) and a first-party counter, also cookieless: it stores the day, the page, the source (utm parameters or the site that referred you) and the country. We do not store your IP or an identifier for you."],
+      ["Google sign-in.", "There is a Google sign-in. The site receives your account's name, email address and profile picture and stores them for your session. Editing the site is reserved to its owner."],
+      ["Contact form.", "When you send a message from Contact or the site form, we store your name, email, message and the visit's utm parameters, so we can reply."],
+      ["Cookies.", "The site uses a few first-party cookies, no tracking: lulox-locale and lulox-theme remember the language and theme you picked. When you sign in, the Better Auth session cookie (needed to stay logged in) is added, and the admin also gets lulox-edit-mode (whether edit mode is on). Those cookies are not used to measure visits."],
+      ["Hosting.", "The site runs on Cloudflare, which processes standard request data (such as IP address) to deliver and protect the site, under its own privacy policy."],
+      ["Contact.", "Questions or deletion requests:"],
+    ],
+  },
+} as const;
+
 /** Body in the URL's language: /privacidad (es), /en/privacy (en). */
 export default async function PrivacyPage() {
   const [locale, settings] = await Promise.all([getRequestLocale(), getSiteSettings()]);
-  const T = TEXT[locale];
+  const T = (REFERRALS_ENABLED ? TEXT_ON : TEXT_OFF)[locale];
   let host = settings.url;
   try { host = new URL(settings.url).host; } catch { /* keep the raw value */ }
   const last = T.blocks.length - 1;

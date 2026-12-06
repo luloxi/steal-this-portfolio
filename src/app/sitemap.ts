@@ -6,6 +6,7 @@ import { getSiteSettings } from "@/lib/site-settings-db";
 import { blogPostPath, pathPair } from "@/lib/routes";
 import { isPathHidden, orderRecords } from "@/lib/site-sections";
 import { getSiteOrder } from "@/lib/site-order";
+import { REFERRALS_ENABLED } from "@/lib/features";
 import type { Locale } from "@/i18n/types";
 
 /** Last real content change of the code-driven pages (bump when their copy changes). */
@@ -38,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Hidden sections and projects (admin strip) are out of the sitemap, both languages.
   const [order, settings, stored, updated] = await Promise.all([getSiteOrder(), getSiteSettings(), getProjects(), projectUpdates()]);
   const shown = (esPath: string) => !isPathHidden(esPath, order.sections, order.projects);
-  const pages = ["/", "/servicios", "/recetas", "/sobre-mi", "/proyectos", "/blog", "/contacto", "/referidos", "/privacidad"].filter(shown).flatMap((path) =>
+  const pages = ["/", "/servicios", "/recetas", "/sobre-mi", "/proyectos", "/blog", "/contacto", ...(REFERRALS_ENABLED ? ["/referidos"] : []), "/privacidad"].filter(shown).flatMap((path) =>
     both(settings.url, pathPair(path), {
       lastModified: PAGES_UPDATED,
       changeFrequency: path === "/blog" ? "weekly" : "monthly",

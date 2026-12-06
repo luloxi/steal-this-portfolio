@@ -1,3 +1,4 @@
+import { REFERRALS_ENABLED } from "./features";
 import { charCount, MAX_MESSAGE } from "./hire-limits";
 import { checkCodeShape } from "./referrals";
 
@@ -72,6 +73,8 @@ export type HireDeps = {
   fromName?: string;
   /** Public site URL, used in the footer ("sent from host/contacto"). */
   publicUrl?: string;
+  /** Override the REFERRALS_ENABLED flag (tests). Default = the site flag. */
+  referralsEnabled?: boolean;
 };
 
 export async function handleHireContact(raw: unknown, env: HireEnv, ip: string, deps: HireDeps = {}): Promise<Result> {
@@ -97,9 +100,11 @@ export async function handleHireContact(raw: unknown, env: HireEnv, ip: string, 
 
   // Referral code prefilled from the lulox-ref cookie or ?ref=: only an active referrer counts.
   // An unknown or paused code never blocks the message; it is just not attributed.
+  // When the program is off, ?ref= and any leftover cookie are ignored so contact still works.
   let referrer: { id: string; code: string; name: string } | null = null;
+  const referralsOn = deps.referralsEnabled ?? REFERRALS_ENABLED;
   const shape = checkCodeShape(body.refCode);
-  if (shape.ok && deps.findReferrer) {
+  if (referralsOn && shape.ok && deps.findReferrer) {
     try {
       referrer = await deps.findReferrer(shape.code);
     } catch {

@@ -9,6 +9,7 @@ import { editModeFromCookie, mayLookUpDrafts } from "@/lib/edit-mode";
 import { isPathHidden, sectionForPath } from "@/lib/site-sections";
 import { isAdminHeaders, loadSiteOrder } from "@/lib/site-order";
 import { getDb } from "@/lib/db";
+import { REFERRALS_ENABLED, isReferralsPagePath } from "@/lib/features";
 import { REF_COOKIE, REF_MAX_AGE, REF_PARAM, checkCodeShape } from "@/lib/referrals";
 import { getActiveReferrer } from "@/lib/referrals-db";
 
@@ -112,7 +113,12 @@ export default async function proxy(request: NextRequest) {
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     if (!getSessionCookie(request) || !(await isAdminHeaders(request.headers))) return notFoundRewrite(request, "es");
   }
-  return withRefCookie(request, await route(request));
+  // Referrals program hidden: those pages 404 for everyone, including the admin. ?ref= is ignored.
+  if (!REFERRALS_ENABLED && isReferralsPagePath(pathname)) {
+    return notFoundRewrite(request, localeFromPath(pathname));
+  }
+  const res = await route(request);
+  return REFERRALS_ENABLED ? withRefCookie(request, res) : res;
 }
 
 async function route(request: NextRequest): Promise<NextResponse> {
