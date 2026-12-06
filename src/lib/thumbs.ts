@@ -7,6 +7,7 @@ const THUMBS: Readonly<Record<string, string>> = {
   "/projects/garpen.v8.png": "/projects/thumbs/garpen.v8.112.webp",
   "/projects/tarask.v3.png": "/projects/thumbs/tarask.v3.112.webp",
   "/projects/malito.v5.png": "/projects/thumbs/malito.v5.112.webp",
+  "/projects/cename.v1.png": "/projects/thumbs/cename.v1.112.webp",
   "/avatar-hero.jpg": "/avatar-hero.160.webp",
 };
 
