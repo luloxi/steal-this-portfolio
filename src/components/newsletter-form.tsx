@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { CopyText } from "@/components/copy-text";
 import { markNewsletterDone } from "@/lib/newsletter-prompt";
 import { useLocale } from "@/i18n/locale-provider";
+import { CAL_URL } from "@/components/cal-embed";
 
 /** Malito list for this site. The endpoint allows CORS only for lulox.com.ar and asks the subscriber to confirm by email. */
 const ENDPOINT = "https://malito.lulox.com.ar/b/s/portfolio";
@@ -12,7 +13,7 @@ type State = { kind: "idle" } | { kind: "sending" } | { kind: "ok" | "error"; te
 
 /** One field and one button. The result stays in view above the mobile keyboard. */
 export function NewsletterForm({ compact, onSubscribed }: { compact?: boolean; onSubscribed?: () => void } = {}) {
-  const { locale, landing } = useLocale();
+  const { locale, landing, t } = useLocale();
   const n = landing.home.newsletter;
   const [state, setState] = useState<State>({ kind: "idle" });
   const status = useRef<HTMLParagraphElement>(null);
@@ -79,6 +80,7 @@ export function NewsletterForm({ compact, onSubscribed }: { compact?: boolean; o
       <p ref={status} className={`nl-status${state.kind === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
         {state.kind === "ok" || state.kind === "error" ? state.text : ""}
       </p>
+      <a className="nl-call" href={CAL_URL} target="_blank" rel="noopener noreferrer" data-testid="newsletter-call">{t.contact.callCta}</a>
     </form>
   );
 }

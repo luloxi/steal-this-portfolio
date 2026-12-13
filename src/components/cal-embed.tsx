@@ -10,6 +10,8 @@ import { useEffect, useRef, useState } from "react";
  */
 const CAL_ORIGIN = "https://cal.com";
 const CAL_USER = "lulox";
+/** Public booking link for every video-call CTA. */
+export const CAL_URL = "https://cal.com/lulox/30min";
 const EMBED_SRC = "https://app.cal.com/embed/embed.js";
 /** How long we wait for cal.com to inject the iframe before offering a retry. */
 const READY_TIMEOUT_MS = 9000;

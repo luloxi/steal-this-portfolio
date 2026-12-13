@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
-import { calUrl } from "@/components/cal-embed";
+import { CAL_URL } from "@/components/cal-embed";
 import { HIRE_COPY } from "@/components/hire-copy";
 import { HireForm } from "@/components/hire-form";
 import { useSiteSettings } from "@/components/site-settings-context";
@@ -44,10 +44,10 @@ function useContactModalOptional(): ContactModalApi | null {
   return useContext(ContactModalContext);
 }
 
-/** settings.callBookingUrl when set, otherwise the site's Cal 30-minute link. */
+/** settings.callBookingUrl when set, otherwise CAL_URL. */
 export function bookingUrl(callBookingUrl: string): string {
   const u = callBookingUrl.trim();
-  return u || calUrl("30min");
+  return u || CAL_URL;
 }
 
 /**

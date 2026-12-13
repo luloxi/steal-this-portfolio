@@ -10,3 +10,10 @@
 .nlm-dialog .nl-form.is-compact { gap:.4rem; }
 @media (min-width:720px) { .nlm-backdrop { align-items:center; padding:24px; } .nlm-dialog { margin-bottom:0; } }
 @media (prefers-reduced-motion: reduce) { .nlm-backdrop, .nlm-dialog { transition:none; animation:none; } }
+/* Video call next to the newsletter: same look as the Contactar CTA (light red-orange ring, dark cyan ring). */
+.nl-call { align-self:center; display:inline-flex; align-items:center; justify-content:center; min-height:2.6rem; margin-top:.15rem; padding:.45rem 1.1rem; border-radius:999px; font-size:.95rem; font-weight:600; text-decoration:none; cursor:pointer; touch-action:manipulation; transition:background .2s ease, color .2s ease; }
+:root:not(.dark) .nl-call { color:#a93220; background:#fff; box-shadow:inset 0 0 0 2px #c63f28; }
+:root:not(.dark) .nl-call:is(:hover,:focus-visible) { color:#fff; background:#c63f28; }
+:root.dark .nl-call { color:#7df3ff; background:#12121b; box-shadow:inset 0 0 0 1.5px #00e5ff; }
+:root.dark .nl-call:is(:hover,:focus-visible) { color:#0b0b12; background:#00e5ff; }
+.nl-call:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
