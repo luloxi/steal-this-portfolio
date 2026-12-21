@@ -13,6 +13,7 @@ import { AdminPanel } from "@/components/admin-panel";
 import { SiteSettingsProvider } from "@/components/site-settings-context";
 import { ContactModalProvider } from "@/components/contact-modal";
 import { NewsletterPrompt } from "@/components/newsletter-modal";
+import { NEWSLETTER_PROMPT_ENABLED } from "@/lib/features";
 import { getSiteOrder } from "@/lib/site-order";
 import { PREFS_HEAD_SCRIPT } from "@/lib/prefs-shared";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -162,7 +163,7 @@ export default async function RootLayout({
                   <SiteOrderProvider initial={order}>
                     <div className="relative z-10">{children}</div>
                     {isAdmin ? <AdminPanel projectLabels={projectLabels} /> : null}
-                    <NewsletterPrompt />
+                    {NEWSLETTER_PROMPT_ENABLED ? <NewsletterPrompt /> : null}
                   </SiteOrderProvider>
                 </AdminProvider>
               </ContactModalProvider>

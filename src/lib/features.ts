@@ -16,3 +16,7 @@ export function isReferralsPagePath(pathname: string): boolean {
   const p = pathOnly(pathname);
   return p === "/referidos" || p === "/en/referrals" || p === "/admin/referidos";
 }
+
+/** Newsletter suggestion modal (NewsletterPrompt, at most once every 24 h). Paused by Luciano on 2026-12-20.
+ *  The footer newsletter form and the /api/newsletter endpoints stay as they are. */
+export const NEWSLETTER_PROMPT_ENABLED = false;
