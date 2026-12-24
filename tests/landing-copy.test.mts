@@ -17,8 +17,19 @@ test("landing copy has the same shape in both languages", () => {
 test("landing and services copy: researcher first, four services in order, no stack names, never cheap", async () => {
   const { servicesCopy, SERVICE_SECTION_IDS } = await import("../src/content/services-copy.ts");
   assert.deepEqual([...SERVICE_SECTION_IDS], ["asesoria-ia", "blockchain-tokenizacion", "agentes", "automatizacion"]);
-  assert.equal(homeCopy.es.hero.kicker, "Researcher");
-  assert.equal(homeCopy.en.hero.kicker, "Researcher");
+  // 2026-12-24: the hero starts from the goal, not from the tool or from who Luciano is.
+  assert.match(homeCopy.es.hero.title, /^Automatizar no es saber programar/);
+  assert.match(homeCopy.en.hero.title, /^Automation isn't about knowing how to code/);
+  for (const loc of ["es", "en"] as const) {
+    assert.equal(homeCopy[loc].method.steps.length, 3);
+    assert.ok(homeCopy[loc].projects.title && homeCopy[loc].projects.more);
+  }
+  assert.deepEqual(homeCopy.es.method.steps.map((x) => x.title), ["Objetivo", "Proceso", "Feedback real"]);
+  assert.deepEqual(homeCopy.en.method.steps.map((x) => x.title), ["Goal", "Process", "Real feedback"]);
+  assert.match(homeCopy.es.end.body, /proceso repetitivo te saca tiempo todas las semanas/);
+  const landingText = [flattenCopy(homeCopy.es), flattenCopy(homeCopy.en)].flatMap((m) => Object.values(m)).join(" ");
+  assert.doesNotMatch(landingText, /Lauren|Tan.*;|Grok Bot/i);
+  assert.doesNotMatch(landingText, /;/);
   for (const loc of ["es", "en"] as const) {
     assert.equal(servicesCopy[loc].services.items.length, 4);
     assert.equal(servicesCopy[loc].offers.length, 4);

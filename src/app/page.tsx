@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { HomeView } from "@/components/views/home-view";
 import { homeCopy } from "@/content/home-copy";
+import { PROJECT_MEDIA } from "@/content/project-media";
+import type { HomeProject } from "@/components/views/home-view";
+import { getProjects } from "@/lib/projects-db";
+import { projectBody, projectTitle } from "@/lib/projects";
 import { servicesCopy } from "@/content/services-copy";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getRequestLocale } from "@/lib/prefs";
@@ -36,12 +40,26 @@ const KNOWS_ABOUT = {
 } as const;
 
 /**
- * Landing: researcher hero, the four services (each with its own animated motif), a short Sobre mí,
- * links to projects, blog and recipes, closing CTA. The detail and the FAQ live on /servicios.
+ * Landing: hero on starting from the goal, Objetivo / Proceso / Feedback real, the four services,
+ * real projects with demos, a short Sobre mí, links to blog and recipes, closing CTA. The detail and the FAQ live on /servicios.
  */
+/** Featured on the landing, in this order. Only visible projects that have a demo. */
+const LANDING_PROJECT_IDS = ["cename", "garpen", "malito"] as const;
+
 export default async function HomePage() {
-  const locale = await getRequestLocale();
-  const settings = await getSiteSettings();
+  const [locale, settings, all] = await Promise.all([getRequestLocale(), getSiteSettings(), getProjects()]);
+  const projects: HomeProject[] = LANDING_PROJECT_IDS.flatMap((id) => {
+    const p = all.find((x) => x.id === id && x.visible);
+    if (!p || !PROJECT_MEDIA[p.id]) return [];
+    return [{
+      id: p.id,
+      icon: p.icon,
+      copy: {
+        es: { title: projectTitle(p, "es"), body: projectBody(p, "es") },
+        en: { title: projectTitle(p, "en"), body: projectBody(p, "en") },
+      },
+    }];
+  });
   const c = homeCopy[locale];
   const svc = servicesCopy[locale];
   const graph = [
@@ -52,7 +70,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd graph={graph} />
-      <HomeView />
+      <HomeView projects={projects} />
     </>
   );
 }

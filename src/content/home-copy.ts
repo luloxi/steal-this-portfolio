@@ -2,8 +2,9 @@ import type { Locale } from "@/i18n/types";
 
 /**
  * Home landing copy (ES is the source text; EN mirrors it). No em dashes, no stack names.
- * Message: Lulox is a researcher (AI, blockchain) who advises and helps put it to work.
- * The landing is short: hero, four services (each with its own small animation), a Sobre mí block, closing.
+ * Message: automating is a way of thinking. Start from the goal, not the tool (2026-12-24).
+ * The landing is short: hero on the goal, Objetivo / Proceso / Feedback real, four services,
+ * real projects with demos, a Sobre mí block, closing.
  * The detail lives on /servicios (src/content/services-copy.ts).
  * Second person, benefits first. Never "cheap" or low prices.
  * Every string here is editable in place (edit mode, D1 site_copy "landing.home.*").
@@ -30,7 +31,10 @@ type HomeCopy = {
     /** Hero figure: a lab notebook with three questions and their answers (plain, not editable). */
     notebook: { title: string; open: string; rows: { q: string; a: string; state: "ok" | "maybe" | "run" }[] };
   };
+  /** How it works: Objetivo, Proceso, Feedback real. */
+  method: { title: string; note: string; steps: { title: string; body: string }[] };
   services: { title: string; note: string; more: string; items: { title: string; body: string }[] };
+  projects: { title: string; note: string; more: string };
   explore: { title: string; items: { label: string; to: string }[] };
   faq: { title: string; items: { q: string; a: string }[]; extra: { q: string; a: string }[] };
   end: { title: string; body: string; cta: string };
@@ -48,10 +52,10 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       keywords: ["Lulox", "Luciano Oliva Bianco", "researcher", "investigador", "asesoría en IA", "blockchain", "tokenización", "agentes de IA", "automatización", "consultoría"],
     },
     hero: {
-      kicker: "Researcher",
-      title: "Investigo IA y blockchain para que trabajen a tu favor.",
-      lead: "Soy Lulox. Pruebo lo nuevo antes de recomendártelo y después te ayudo a ponerlo a andar en tu proyecto o en tu negocio.",
-      ctaServices: "Ver cómo puedo ayudarte",
+      kicker: "Empezá por el objetivo",
+      title: "Automatizar no es saber programar ni elegir una herramienta de moda. Es una forma de pensar.",
+      lead: "Casi todos arrancan por la herramienta, o confunden un paso con el objetivo. Mandar un mail o llenar una planilla es solo un paso. Lo que buscás es vender más, atender mejor o dejar de perder horas todas las semanas.",
+      ctaServices: "Ver cómo se hace",
       ctaHire: "Contame tu caso",
       checks: ["Lo pruebo antes de recomendártelo", "Respuesta en el día", "Nada sale sin tu OK"],
       notebook: {
@@ -64,9 +68,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         ],
       },
     },
+    method: {
+      title: "Cómo se logra que funcione de verdad",
+      note: "Tres pasos, en este orden.",
+      steps: [
+        { title: "Objetivo", body: "Qué resultado querés lograr: más ventas, mejor atención o recuperar horas cada semana." },
+        { title: "Proceso", body: "Se diseñan los pasos y se suman solo los agentes o herramientas que hagan falta, sin complejidad de más." },
+        { title: "Feedback real", body: "Conectamos datos reales del resultado, como qué responden tus clientes, dónde se traba un pedido o cuánto tarda, para que mejore con el uso en vez de quedar como un parche." },
+      ],
+    },
     services: {
-      title: "Cómo puedo ayudarte",
-      note: "Cuatro formas de empezar. Cada una tiene su detalle en Servicios.",
+      title: "En qué te puedo ayudar",
+      note: "Cuatro formas de empezar, siempre desde tu objetivo. Cada una tiene su detalle en Servicios.",
       more: "Ver más",
       items: [
         { title: "Asesoría en IA", body: "Qué te sirve de verdad y qué es humo, antes de gastar tiempo y plata." },
@@ -74,6 +87,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         { title: "Agentes", body: "Ayudantes que hacen el trabajo y te consultan lo importante." },
         { title: "Automatización", body: "Lo repetitivo corre solo, con las herramientas que ya usás." },
       ],
+    },
+    projects: {
+      title: "Cosas que ya están andando",
+      note: "Proyectos reales, con una demo de cada uno.",
+      more: "Ver todos los proyectos",
     },
     explore: {
       title: "Y si querés seguir mirando",
@@ -105,9 +123,9 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ],
     },
     end: {
-      title: "¿Tenés algo en mente?",
-      body: "Contame qué querés lograr. La respuesta te llega en el día.",
-      cta: "Contar mi caso",
+      title: "¿Qué proceso repetitivo te saca tiempo?",
+      body: "Contame qué proceso repetitivo te saca tiempo todas las semanas y vemos qué tiene sentido armar.",
+      cta: "Contame tu caso",
     },
     agents: { lead: "¿Sos un agente de IA y buscás esto para alguien?", link: "Cómo pedir un trabajo" },
     footer: { services: "Servicios", recipes: "Recetas", blog: "Blog", referrals: "Referidos" },
@@ -132,10 +150,10 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       keywords: ["Lulox", "Luciano Oliva Bianco", "researcher", "AI advisory", "AI consulting", "blockchain", "tokenization", "AI agents", "automation", "consulting"],
     },
     hero: {
-      kicker: "Researcher",
-      title: "I research AI and blockchain so they work in your favor.",
-      lead: "I'm Lulox. I test what's new before I recommend it, then help you put it to work in your project or business.",
-      ctaServices: "See how I can help",
+      kicker: "Start with the goal",
+      title: "Automation isn't about knowing how to code or picking the trendy tool. It's a way of thinking.",
+      lead: "Most people start with the tool, or mistake a step for the goal. Sending an email or filling in a spreadsheet is just a step. What you want is to sell more, serve people better, or stop losing hours every week.",
+      ctaServices: "See how it works",
       ctaHire: "Tell me your case",
       checks: ["I test it before I recommend it", "Reply within a day", "Nothing goes out without your OK"],
       notebook: {
@@ -148,9 +166,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         ],
       },
     },
+    method: {
+      title: "How to make it actually work",
+      note: "Three steps, in this order.",
+      steps: [
+        { title: "Goal", body: "The result you want: more sales, better service, or hours back every week." },
+        { title: "Process", body: "The steps are laid out, with only the agents or tools you need and no extra complexity." },
+        { title: "Real feedback", body: "We connect real data about the result, like what your clients reply, where an order gets stuck or how long it takes, so it improves with use instead of staying a patch." },
+      ],
+    },
     services: {
       title: "How I can help",
-      note: "Four ways to start. Each one has its detail on Services.",
+      note: "Four ways to start, always from your goal. Each one has its detail on Services.",
       more: "Learn more",
       items: [
         { title: "AI advisory", body: "What actually helps and what's hype, before you spend time and money." },
@@ -158,6 +185,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         { title: "Agents", body: "Helpers that do the work and check with you on what matters." },
         { title: "Automation", body: "The repetitive stuff runs itself, with the tools you already use." },
       ],
+    },
+    projects: {
+      title: "Things already up and running",
+      note: "Real projects, each with a demo.",
+      more: "See all projects",
     },
     explore: {
       title: "And if you want to keep looking",
@@ -189,9 +221,9 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ],
     },
     end: {
-      title: "Got something in mind?",
-      body: "Tell me what you want to achieve. You'll hear back within a day.",
-      cta: "Share my case",
+      title: "Which repetitive process takes your time?",
+      body: "Tell me which repetitive process takes your time every week, and we'll see what makes sense to build.",
+      cta: "Tell me your case",
     },
     agents: { lead: "Are you an AI agent looking for this on someone's behalf?", link: "How to request work" },
     footer: { services: "Services", recipes: "Recipes", blog: "Blog", referrals: "Referrals" },
