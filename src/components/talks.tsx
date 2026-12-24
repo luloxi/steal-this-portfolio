@@ -1,22 +1,35 @@
 "use client";
 
 import { useLocale } from "@/i18n/locale-provider";
-import { formatTalkPeriod, TALKS, type Talk } from "@/content/talks";
+import { formatTalkPeriod, isInternalUrl, TALKS, type MilestoneKind, type Talk } from "@/content/talks";
 
 const labels = {
-  es: { tag: "Charlas", marker: "Charla", open: "abre en otra pestaña" },
-  en: { tag: "Talks", marker: "Talk", open: "opens in a new tab" },
+  es: { tag: "Charlas", kind: { talk: "Charla", hackathon: "Hackathon", project: "Proyecto" }, open: "abre en otra pestaña" },
+  en: { tag: "Talks", kind: { talk: "Talk", hackathon: "Hackathon", project: "Project" }, open: "opens in a new tab" },
 } as const;
+
+function marker(talk: Talk, lang: "es" | "en"): string {
+  const kind: MilestoneKind = talk.kind ?? "talk";
+  return labels[lang].kind[kind];
+}
 
 function TalkCopy({ talk, lang, open }: { talk: Talk; lang: "es" | "en"; open: string }) {
   const c = talk[lang];
+  const { href } = useLocale();
+  const internal = isInternalUrl(talk.url);
   return (
     <p className="talk-text">
       {c.before}
-      <a href={talk.url} target="_blank" rel="noopener noreferrer" className="talk-link">
-        {c.link}
-        <span className="sr-only"> ({open})</span>
-      </a>
+      {internal ? (
+        <a href={href(talk.url)} className="talk-link">
+          {c.link}
+        </a>
+      ) : (
+        <a href={talk.url} target="_blank" rel="noopener noreferrer" className="talk-link">
+          {c.link}
+          <span className="sr-only"> ({open})</span>
+        </a>
+      )}
       {c.after}
     </p>
   );
@@ -67,7 +80,7 @@ export function Talks({ items = TALKS }: { items?: readonly Talk[] }) {
 }
 
 /**
- * A talk placed among experience cards: same milestone card, with a Charla/Talk marker.
+ * A milestone placed among experience cards: same card, with a Charla/Hackathon/Proyecto marker.
  */
 export function TalkMilestone({ talk }: { talk: Talk }) {
   const { locale } = useLocale();
@@ -78,7 +91,7 @@ export function TalkMilestone({ talk }: { talk: Talk }) {
     <aside
       className="job-card talk-card"
       style={{ ["--cp-accent" as string]: "var(--section-about)" }}
-      aria-label={`${L.marker}: ${title}`}
+      aria-label={`${marker(talk, lang)}: ${title}`}
       data-testid="talk-milestone"
     >
       {talk.image ? (
@@ -88,7 +101,7 @@ export function TalkMilestone({ talk }: { talk: Talk }) {
       ) : null}
       <div className="min-w-0 flex-1">
         <div className="job-meta">
-          <span className="job-tag">{L.marker}</span>
+          <span className="job-tag">{marker(talk, lang)}</span>
           <span className="job-period">{formatTalkPeriod(talk.date, lang)}</span>
         </div>
         <TalkCopy talk={talk} lang={lang} open={L.open} />

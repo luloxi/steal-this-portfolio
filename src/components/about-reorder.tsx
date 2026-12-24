@@ -10,8 +10,8 @@ import { TALKS } from "@/content/talks";
 import { moveBlock, parseLayout, serializeLayout, type LayoutItem } from "@/lib/page-layout";
 
 const L = {
-  es: { open: "Ordenar bloques", close: "Listo", title: "Orden de Sobre mí", intro: "La introducción queda siempre arriba. Usá las flechas para mover cada bloque.", up: "Subir", down: "Bajar", job: "Experiencia", pubs: "Publicaciones", talks: "Charlas", talk: "Charla", saving: "Guardando…", error: "No se pudo guardar", session: "Sesión vencida: volvé a ingresar.", apart: "En inglés el orden es distinto: cambiá a English para ordenarlo ahí.", moved: "movido a la posición" },
-  en: { open: "Reorder blocks", close: "Done", title: "About page order", intro: "The intro always stays on top. Use the arrows to move each block.", up: "Move up", down: "Move down", job: "Experience", pubs: "Publications", talks: "Talks", talk: "Talk", saving: "Saving…", error: "Could not save", session: "Session expired: sign in again.", apart: "The Spanish order is different: switch to Español to reorder it there.", moved: "moved to position" },
+  es: { open: "Ordenar bloques", close: "Listo", title: "Orden de Sobre mí", intro: "La introducción queda siempre arriba. Usá las flechas para mover cada bloque.", up: "Subir", down: "Bajar", job: "Experiencia", pubs: "Publicaciones", talks: "Charlas", talk: "Hito", saving: "Guardando…", error: "No se pudo guardar", session: "Sesión vencida: volvé a ingresar.", apart: "En inglés el orden es distinto: cambiá a English para ordenarlo ahí.", moved: "movido a la posición" },
+  en: { open: "Reorder blocks", close: "Done", title: "About page order", intro: "The intro always stays on top. Use the arrows to move each block.", up: "Move up", down: "Move down", job: "Experience", pubs: "Publications", talks: "Talks", talk: "Milestone", saving: "Saving…", error: "Could not save", session: "Session expired: sign in again.", apart: "The Spanish order is different: switch to Español to reorder it there.", moved: "moved to position" },
 } as const;
 
 type Job = { org: string; title: string };
