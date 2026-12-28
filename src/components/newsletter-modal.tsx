@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { useContactModalIsOpen } from "@/components/contact-modal";
-import { NewsletterForm } from "@/components/newsletter-form";
+import { NewsletterCall, NewsletterForm } from "@/components/newsletter-form";
 import { useSignedIn } from "@/components/admin-context";
 import { useLocale } from "@/i18n/locale-provider";
 import {
@@ -19,15 +19,6 @@ function focusables(root: HTMLElement): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>(
     'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
   )].filter((el) => el.getAttribute("aria-hidden") !== "true" && el.tabIndex !== -1);
-}
-
-function Envelope() {
-  return (
-    <svg className="nlm-icon" viewBox="0 0 48 36" width="48" height="36" aria-hidden="true">
-      <rect x="1.5" y="1.5" width="45" height="33" rx="4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M3 4.5 24 20 45 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
 }
 
 /** After a short delay, a small mail suggestion. At most once every 24 hours, unless the visitor already said no or is on the list. */
@@ -134,16 +125,12 @@ export function NewsletterPrompt() {
         tabIndex={-1}
         data-testid="newsletter-modal"
       >
-        <button type="button" className="nlm-close" onClick={close} aria-label={n.close} data-testid="newsletter-modal-close">
-          <span aria-hidden="true">×</span>
-        </button>
-        <Envelope />
-        <p id={titleId} className="nlm-title">{n.prompt}</p>
-        <NewsletterForm compact onSubscribed={() => { saveMemory({ hide: true }); setOpen(false); }} />
+        <NewsletterForm compact titleId={titleId} onDismiss={close} onSubscribed={() => { saveMemory({ hide: true }); setOpen(false); }} />
         <label className="nlm-check">
           <input type="checkbox" checked={dismiss} onChange={(e) => setDismiss(e.target.checked)} data-testid="newsletter-modal-dismiss" />
           {n.dismiss}
         </label>
+        <NewsletterCall />
       </div>
     </div>
   );

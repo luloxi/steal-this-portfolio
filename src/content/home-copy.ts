@@ -41,7 +41,7 @@ type HomeCopy = {
   agents: { lead: string; link: string };
   footer: { services: string; recipes: string; blog: string; referrals: string };
   /** Newsletter form (footer): the mail goes to Malito, which asks for confirmation (double opt-in). */
-  newsletter: { title: string; placeholder: string; button: string; sending: string; ok: string; invalid: string; limit: string; error: string; prompt: string; dismiss: string; close: string };
+  newsletter: { title: string; description: string; label: string; placeholder: string; button: string; sending: string; ok: string; invalid: string; limit: string; error: string; decline: string; dismiss: string };
 };
 
 export const homeCopy: Record<Locale, HomeCopy> = {
@@ -130,17 +130,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     agents: { lead: "¿Sos un agente de IA y buscás esto para alguien?", link: "Cómo pedir un trabajo" },
     footer: { services: "Servicios", recipes: "Recetas", blog: "Blog", referrals: "Referidos" },
     newsletter: {
-      title: "Lo que voy descubriendo, en tu mail",
+      title: "¿Querés recibir novedades de Lulox?",
+      description: "Te escribo con novedades y notas, unas dos veces al mes como máximo. Podés darte de baja en cualquier momento.",
+      label: "Tu email",
       placeholder: "tu@mail.com",
-      button: "Suscribirme",
+      button: "Sí, enviame novedades",
       sending: "Enviando",
       ok: "Listo. Te mandé un mail para confirmar. Si no lo ves, mirá en spam.",
       invalid: "Ese mail no parece válido.",
       limit: "Probaste muchas veces. Intentá de nuevo en una hora.",
       error: "No pudimos enviarlo. Probá de nuevo en un rato.",
-      prompt: "Recibí nuestras noticias",
+      decline: "No gracias",
       dismiss: "No mostrar más",
-      close: "Cerrar",
     },
   },
   en: {
@@ -228,17 +229,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     agents: { lead: "Are you an AI agent looking for this on someone's behalf?", link: "How to request work" },
     footer: { services: "Services", recipes: "Recipes", blog: "Blog", referrals: "Referrals" },
     newsletter: {
-      title: "What I find out, in your inbox",
+      title: "Get Lulox updates?",
+      description: "I'll email you about new projects and tips, about twice a month at most. You can unsubscribe any time.",
+      label: "Your email",
       placeholder: "you@mail.com",
-      button: "Subscribe",
+      button: "Yes, send me updates",
       sending: "Sending",
       ok: "Done. I sent you an email to confirm. If you don't see it, check spam.",
       invalid: "That email doesn't look valid.",
       limit: "You tried a lot of times. Try again in an hour.",
       error: "We couldn't send it. Try again in a bit.",
-      prompt: "Get our news",
+      decline: "No thanks",
       dismiss: "Don't show this again",
-      close: "Close",
     },
   },
 };

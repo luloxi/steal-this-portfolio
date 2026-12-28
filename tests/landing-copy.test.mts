@@ -129,8 +129,8 @@ test("newsletter form copy: same keys in both languages, short, no em dashes or 
   const es = homeCopy.es.newsletter;
   const en = homeCopy.en.newsletter;
   assert.deepEqual(Object.keys(es).sort(), Object.keys(en).sort());
-  for (const text of [...Object.values(es), ...Object.values(en)]) {
-    assert.ok(text.length > 0 && text.length < 90, text);
+  for (const [key, text] of [...Object.entries(es), ...Object.entries(en)]) {
+    assert.ok(text.length > 0 && text.length < (key === "description" ? 140 : 90), text);
     assert.doesNotMatch(text, /[\u2014;]/);
   }
 });
