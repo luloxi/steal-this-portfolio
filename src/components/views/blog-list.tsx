@@ -155,7 +155,7 @@ export function BlogList({
           }}
         />
 
-        <ul className="space-y-3">
+        <ul className="space-y-3 blog-grid">
           {shown.map((post) => {
             const L = localizePost(post, locale);
             const draft = !post.published;

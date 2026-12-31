@@ -8,6 +8,5 @@
 .sv-cases { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .55rem; font-size: 1rem; line-height: 1.55; color: color-mix(in oklab, var(--ln-ink) 82%, transparent); }
 .sv-cases strong { color: var(--ln-ink); font-weight: 600; }
 .sv-text { margin: 0; font-size: 1rem; line-height: 1.6; color: color-mix(in oklab, var(--ln-ink) 82%, transparent); }
-.sv-recipes { margin: .5rem 0 0; font-size: 1rem; color: var(--ln-muted); }
 .sv-closing { margin-top: .75rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; text-align: center; padding: 1.75rem 1.25rem; border-radius: 20px; background: var(--ln-human-bg); border: 1px solid color-mix(in oklab, var(--ln-human) 30%, transparent); }
 .sv-closing-title { margin: 0; font-family: inherit; font-size: 1.35rem; line-height: 1.25; font-weight: 600; text-transform: none; letter-spacing: -.01em; color: var(--ln-ink); text-wrap: balance; }

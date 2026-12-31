@@ -39,11 +39,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Hidden sections and projects (admin strip) are out of the sitemap, both languages.
   const [order, settings, stored, updated] = await Promise.all([getSiteOrder(), getSiteSettings(), getProjects(), projectUpdates()]);
   const shown = (esPath: string) => !isPathHidden(esPath, order.sections, order.projects);
-  const pages = ["/", "/servicios", "/recetas", "/sobre-mi", "/proyectos", "/blog", "/contacto", ...(REFERRALS_ENABLED ? ["/referidos"] : []), "/privacidad"].filter(shown).flatMap((path) =>
+  const pages = ["/", "/servicios", "/sobre-mi", "/proyectos", "/blog", "/contacto", ...(REFERRALS_ENABLED ? ["/referidos"] : []), "/privacidad"].filter(shown).flatMap((path) =>
     both(settings.url, pathPair(path), {
       lastModified: PAGES_UPDATED,
       changeFrequency: path === "/blog" ? "weekly" : "monthly",
-      priority: path === "/" ? 1 : path === "/servicios" || path === "/recetas" || path === "/contacto" ? 0.9 : 0.7,
+      priority: path === "/" ? 1 : path === "/servicios" || path === "/contacto" ? 0.9 : 0.7,
     }),
   );
   const projects = orderRecords(stored, order.projects).filter((p) => p.visible && shown(`/proyectos/${p.id}`)).flatMap((p) =>

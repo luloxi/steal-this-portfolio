@@ -39,7 +39,7 @@ type HomeCopy = {
   faq: { title: string; items: { q: string; a: string }[]; extra: { q: string; a: string }[] };
   end: { title: string; body: string; cta: string };
   agents: { lead: string; link: string };
-  footer: { services: string; recipes: string; blog: string; referrals: string };
+  footer: { services: string; blog: string; referrals: string };
   /** Newsletter form (footer): the mail goes to Malito, which asks for confirmation (double opt-in). */
   newsletter: { title: string; description: string; label: string; placeholder: string; button: string; sending: string; ok: string; invalid: string; limit: string; error: string; decline: string; dismiss: string };
 };
@@ -69,7 +69,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       },
     },
     method: {
-      title: "Cómo se logra que funcione de verdad",
+      title: "Cómo trabajamos",
       note: "Tres pasos, en este orden.",
       steps: [
         { title: "Objetivo", body: "Qué resultado querés lograr: más ventas, mejor atención o recuperar horas cada semana." },
@@ -79,17 +79,17 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     },
     services: {
       title: "En qué te puedo ayudar",
-      note: "Cuatro formas de empezar, siempre desde tu objetivo. Cada una tiene su detalle en Servicios.",
+      note: "Servicios que podés consultar en detalle.",
       more: "Ver más",
       items: [
-        { title: "Asesoría en IA", body: "Qué te sirve de verdad y qué es humo, antes de gastar tiempo y plata." },
-        { title: "Blockchain y tokenización", body: "Si te conviene, qué se puede tokenizar y cómo hacerlo bien." },
-        { title: "Agentes", body: "Ayudantes que hacen el trabajo y te consultan lo importante." },
-        { title: "Automatización", body: "Lo repetitivo corre solo, con las herramientas que ya usás." },
+        { title: "Asesoría en IA", body: "Revisión de tareas y herramientas para ver dónde conviene usar IA." },
+        { title: "Blockchain y tokenización", body: "Evaluación de proyectos con blockchain y tokenización." },
+        { title: "Agentes", body: "Programas que hacen tareas y te piden aprobación antes de enviar algo." },
+        { title: "Automatización", body: "Automatización de tareas repetitivas con las herramientas que usás." },
       ],
     },
     projects: {
-      title: "Cosas que ya están andando",
+      title: "Mis proyectos personales",
       note: "Proyectos reales, con una demo de cada uno.",
       more: "Ver todos los proyectos",
     },
@@ -98,7 +98,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       items: [
         { label: "Proyectos", to: "/proyectos" },
         { label: "Blog", to: "/blog" },
-        { label: "Recetas gratis", to: "/recetas" },
       ],
     },
     faq: {
@@ -118,17 +117,15 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       extra: [
         { q: "¿Qué hace un researcher?", a: "Investigo cómo funcionan la IA y la blockchain, pruebo lo nuevo y separo lo que sirve de lo que es moda. Eso mismo lo uso para ayudarte a decidir y a ponerlo en marcha." },
         { q: "¿La blockchain sirve para mi proyecto?", a: "A veces sí y a veces no. En una charla te digo con argumentos si te conviene, y si no, te lo digo igual." },
-        { q: "¿Necesito saber programar para usar las recetas?", a: "No. Copiás el prompt, lo pegás en tu IA y seguís tres pasos cortos. Si en algún momento te trabás, escribís y te ayudo." },
-        { q: "¿Qué pasa si la receta no me sale?", a: "Escribís contando dónde te trabaste y lo vemos. Si preferís no renegar, la recibís funcionando." },
       ],
     },
     end: {
-      title: "¿Qué proceso repetitivo te saca tiempo?",
+      title: "Contacto",
       body: "Contame qué proceso repetitivo te saca tiempo todas las semanas y vemos qué tiene sentido armar.",
       cta: "Contame tu caso",
     },
     agents: { lead: "¿Sos un agente de IA y buscás esto para alguien?", link: "Cómo pedir un trabajo" },
-    footer: { services: "Servicios", recipes: "Recetas", blog: "Blog", referrals: "Referidos" },
+    footer: { services: "Servicios", blog: "Blog", referrals: "Referidos" },
     newsletter: {
       title: "¿Querés recibir novedades de Lulox?",
       description: "Te escribo con novedades y notas, unas dos veces al mes como máximo. Podés darte de baja en cualquier momento.",
@@ -178,17 +175,17 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     },
     services: {
       title: "How I can help",
-      note: "Four ways to start, always from your goal. Each one has its detail on Services.",
+      note: "Details about each service are on the Services page.",
       more: "Learn more",
       items: [
-        { title: "AI advisory", body: "What actually helps and what's hype, before you spend time and money." },
-        { title: "Blockchain and tokenization", body: "Whether it fits, what can be tokenized and how to do it right." },
-        { title: "Agents", body: "Helpers that do the work and check with you on what matters." },
-        { title: "Automation", body: "The repetitive stuff runs itself, with the tools you already use." },
+        { title: "AI advisory", body: "A review of your tasks and tools to see where AI could be useful." },
+        { title: "Blockchain and tokenization", body: "An assessment of blockchain and tokenization projects." },
+        { title: "Agents", body: "Software that handles tasks and asks for your approval before sending anything." },
+        { title: "Automation", body: "Automation of repetitive tasks with the tools you use." },
       ],
     },
     projects: {
-      title: "Things already up and running",
+      title: "My personal projects",
       note: "Real projects, each with a demo.",
       more: "See all projects",
     },
@@ -197,7 +194,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       items: [
         { label: "Projects", to: "/proyectos" },
         { label: "Blog", to: "/blog" },
-        { label: "Free recipes", to: "/recetas" },
       ],
     },
     faq: {
@@ -217,8 +213,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       extra: [
         { q: "What does a researcher do?", a: "I study how AI and blockchain work, test what's new and tell what's useful from what's a fad. I use that same work to help you decide and put it into practice." },
         { q: "Does blockchain make sense for my project?", a: "Sometimes yes and sometimes no. In a chat I'll tell you with arguments whether it fits, and if it doesn't, I'll say so anyway." },
-        { q: "Do I need to know how to code to use the recipes?", a: "No. You copy the prompt, paste it into your AI and follow three short steps. If you get stuck, write and you'll get a hand." },
-        { q: "What if the recipe doesn't work for me?", a: "Write saying where you got stuck and we'll look at it. If you'd rather skip the hassle, you get it working for you." },
       ],
     },
     end: {
@@ -227,7 +221,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       cta: "Tell me your case",
     },
     agents: { lead: "Are you an AI agent looking for this on someone's behalf?", link: "How to request work" },
-    footer: { services: "Services", recipes: "Recipes", blog: "Blog", referrals: "Referrals" },
+    footer: { services: "Services", blog: "Blog", referrals: "Referrals" },
     newsletter: {
       title: "Get Lulox updates?",
       description: "I'll email you about new projects and tips, about twice a month at most. You can unsubscribe any time.",
@@ -247,17 +241,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
 
 /** Saved FAQ (D1 landing_faq) plus the code questions it doesn't have yet, new ones first. */
 export function withExtraFaq<T extends { q: string; a: string }>(saved: readonly T[], extra: readonly T[]): T[] {
-  const have = new Set(saved.map((x) => x.q.trim().toLowerCase()));
-  return [...extra.filter((x) => !have.has(x.q.trim().toLowerCase())), ...saved];
+  const visible = saved.filter((x) => !/\b(recetas?|recipes?)\b/i.test(x.q + " " + x.a));
+  const have = new Set(visible.map((x) => x.q.trim().toLowerCase()));
+  return [...extra.filter((x) => !have.has(x.q.trim().toLowerCase())), ...visible];
 }
 
 /** Header nav and the short Sobre mí block. Plain words, no stack names. */
 export const homeMore: Record<Locale, {
-  nav: { recipes: string; services: string; about: string; contact: string; hire: string };
+  nav: { services: string; about: string; contact: string; hire: string };
   about: { title: string; body: string; more: string };
 }> = {
   es: {
-    nav: { recipes: "Recetas", services: "Servicios", about: "Sobre mí", contact: "Contacto", hire: "Hablemos" },
+    nav: { services: "Servicios", about: "Sobre mí", contact: "Contacto", hire: "Hablemos" },
     about: {
       title: "Sobre mí",
       body: "Soy Luciano Oliva Bianco, me dicen Lulox. Investigo y desarrollo en blockchain, finanzas e IA desde Buenos Aires. Lo que aprendo lo uso para ayudarte a decidir qué te conviene y a ponerlo en marcha.",
@@ -265,7 +260,7 @@ export const homeMore: Record<Locale, {
     },
   },
   en: {
-    nav: { recipes: "Recipes", services: "Services", about: "About", contact: "Contact", hire: "Let's talk" },
+    nav: { services: "Services", about: "About", contact: "Contact", hire: "Let's talk" },
     about: {
       title: "About me",
       body: "I'm Luciano Oliva Bianco, people call me Lulox. I research and build in blockchain, finance and AI from Buenos Aires. What I learn, I use to help you decide what fits and put it into practice.",

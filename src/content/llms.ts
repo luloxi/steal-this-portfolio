@@ -21,7 +21,6 @@ Investigo IA y blockchain para que trabajen a tu favor. (I research AI and block
   - Agents (#agentes): helpers that do whole tasks with narrow permissions and your OK before anything goes out.
   - Automation (#automatizacion): repetitive work that runs on its own with the tools you already use, WhatsApp and email under control included.
 - The old one-per-need pages (/servicios/agentes-de-ia, /servicios/automatizacion-de-procesos, /servicios/crm-a-medida, /servicios/grok-bot, /servicios/automatizar-whatsapp-y-mail and their /en/services equivalents) redirect to the closest of the four.
-- [Recetas gratis](https://lulox.com.ar/recetas) (English: https://lulox.com.ar/en/recipes): free do-it-yourself recipes. Each one says what you get, what you need (Grok, Grok Bot or Hermes), a short prompt to copy and three setup steps. Every recipe also offers to get it working for you.
 - How it works: 1) you tell him what you want to achieve or what eats your time, 2) within a day you get a proposal with a quote, 3) you put it to work together. Nothing goes out without your OK. 50% to start and 50% on delivery. No public price list.
 - [Contact / Contacto](https://lulox.com.ar/contacto): send a message (name, email, message up to 1000 characters) or book a video call.
 

@@ -175,9 +175,8 @@ test("retired /contratar and /en/hire redirect to contact", () => {
   assert.equal(retiredHireRedirect("/en/contact"), null);
   assert.equal(retiredHireRedirect("/"), null);
 });
-
-test("recipes page has an English URL", async () => {
-  const { localizePath, pathPair } = await import("../src/lib/routes.ts");
-  assert.equal(localizePath("en", "/recetas"), "/en/recipes");
-  assert.deepEqual(pathPair("/recetas"), { es: "/recetas", en: "/en/recipes" });
+test("removed recipes pages are no longer localized routes", async () => {
+  const { esToEnPath, enToEsPath } = await import("../src/lib/routes.ts");
+  assert.equal(esToEnPath("/recetas"), null);
+  assert.equal(enToEsPath("/en/recipes"), null);
 });

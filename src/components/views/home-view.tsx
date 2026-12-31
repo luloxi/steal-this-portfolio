@@ -3,9 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { ContactTrigger } from "@/components/contact-modal";
-import { DemoVideo } from "@/components/demo-video";
-import { PROJECT_MEDIA } from "@/content/project-media";
-import { thumb } from "@/lib/thumbs";
 import { NewsletterCall, NewsletterForm } from "@/components/newsletter-form";
 import { HomeHeader } from "@/components/home-header";
 import { CopyText } from "@/components/copy-text";
@@ -13,12 +10,6 @@ import { GitHubIcon, InstagramBrandIcon, LinkedInIcon, TelegramIcon, XIcon } fro
 import { useSiteSettings } from "@/components/site-settings-context";
 import { SERVICE_IDS } from "@/content/home-copy";
 
-/** A featured project on the landing, already picked on the server (visible, with a demo). */
-export type HomeProject = {
-  id: string;
-  icon: string;
-  copy: { es: { title: string; body: string }; en: { title: string; body: string } };
-};
 import { useLocale } from "@/i18n/locale-provider";
 import { REFERRALS_ENABLED } from "@/lib/features";
 
@@ -31,8 +22,8 @@ const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
 };
 
 /**
- * Phones: the main button stays at the bottom once the hero is gone,
- * and steps aside from the closing button on (it is already there).
+ * Phones: the existing contact button appears after the first section
+ * and steps aside when the footer is reached.
  */
 function useStickyCta() {
   const heroRef = useRef<HTMLElement>(null);
@@ -57,7 +48,7 @@ function useStickyCta() {
 }
 
 /** Scrolling landing page. Theme and language controls stay fixed in the layout. */
-export function HomeView({ projects = [] }: { projects?: HomeProject[] }) {
+export function HomeView() {
   const { t, href, locale, landing } = useLocale();
   const site = useSiteSettings();
   // Code defaults + edits saved from edit mode (D1 site_copy "landing.*").
@@ -65,7 +56,6 @@ export function HomeView({ projects = [] }: { projects?: HomeProject[] }) {
   const m = landing.more;
   const { heroRef, closingRef, show: stickyOn } = useStickyCta();
   const nav: { label: string; to: string; hire?: boolean }[] = [
-    { label: m.nav.recipes, to: href("/recetas") },
     { label: m.nav.services, to: href("/servicios") },
     { label: m.nav.about, to: href("/sobre-mi") },
     { label: m.nav.contact, to: href("/contacto") },
@@ -75,6 +65,7 @@ export function HomeView({ projects = [] }: { projects?: HomeProject[] }) {
   useEffect(() => {
     const to = ({ "#blog": "/blog" } as Record<string, string>)[window.location.hash];
     if (to) window.location.replace(href(to));
+    if (window.location.hash === "#proyectos") window.location.replace(href("/sobre-mi") + "#proyectos");
   }, [href]);
   const socials = [
     ...site.socials.filter((s) => s.id !== "github"),
@@ -85,39 +76,8 @@ export function HomeView({ projects = [] }: { projects?: HomeProject[] }) {
     <div className="hm hm-landing ln">
       <HomeHeader items={nav} label={locale === "es" ? "Secciones" : "Sections"} menuLabel={locale === "es" ? "Menú" : "Menu"} homeHref={href("/")} />
       <main className="hm-main ln-main">
-        <header className="ln-hero" ref={heroRef}>
-          <div className="ln-hero-text">
-            <CopyText as="p" className="ln-kicker" copyKey="landing.home.hero.kicker" value={c.hero.kicker} />
-            <CopyText as="h1" className="ln-title" copyKey="landing.home.hero.title" value={c.hero.title} />
-            <CopyText as="p" className="ln-lead" copyKey="landing.home.hero.lead" value={c.hero.lead} />
-            <div className="ln-actions">
-              <ContactTrigger className="hm-cta-link ln-btn" data-testid="hero-cta"><CopyText copyKey="landing.home.hero.ctaHire" value={c.hero.ctaHire} /></ContactTrigger>
-              <a href="#como" className="hm-more ln-btn" data-testid="hero-services"><CopyText copyKey="landing.home.hero.ctaServices" value={c.hero.ctaServices} /></a>
-            </div>
-            <ul className="ln-checks">
-              {c.hero.checks.map((x, i) => (
-                <li key={i}><CopyText copyKey={`landing.home.hero.checks.${i}`} value={x} /></li>
-              ))}
-            </ul>
-          </div>
-        </header>
-
-        <section id="como" className="ln-section hm-anchor" aria-labelledby="ln-method">
-          <h2 id="ln-method" className="ln-h2"><CopyText copyKey="landing.home.method.title" value={c.method.title} /></h2>
-          <CopyText as="p" className="ln-note" copyKey="landing.home.method.note" value={c.method.note} />
-          <ol className="ln-steps ln-method">
-            {c.method.steps.map((st, i) => (
-              <li key={i} className="ln-step">
-                <span className="ln-step-n" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <CopyText as="h3" className="ln-step-title" copyKey={`landing.home.method.steps.${i}.title`} value={st.title} />
-                <CopyText as="p" className="ln-step-body" copyKey={`landing.home.method.steps.${i}.body`} value={st.body} />
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="servicios" className="ln-section hm-anchor" aria-labelledby="ln-services">
-          <h2 id="ln-services" className="ln-h2"><CopyText copyKey="landing.home.services.title" value={c.services.title} /></h2>
+        <section id="servicios" className="ln-section hm-anchor" aria-label={c.services.title} ref={heroRef}>
+          <CopyText as="h1" className="ln-h2 ln-first" copyKey="landing.home.services.title" value={c.services.title} />
           <CopyText as="p" className="ln-note" copyKey="landing.home.services.note" value={c.services.note} />
           <ol className="ln-services">
             {SERVICE_IDS.map((id, i) => {
@@ -137,44 +97,6 @@ export function HomeView({ projects = [] }: { projects?: HomeProject[] }) {
             })}
           </ol>
         </section>
-
-        {projects.length ? (
-          <section id="proyectos" className="ln-section hm-anchor" aria-labelledby="ln-projects">
-            <h2 id="ln-projects" className="ln-h2"><CopyText copyKey="landing.home.projects.title" value={c.projects.title} /></h2>
-            <CopyText as="p" className="ln-note" copyKey="landing.home.projects.note" value={c.projects.note} />
-            <ul className="ln-projects">
-              {projects.map((p) => {
-                const media = PROJECT_MEDIA[p.id];
-                const lang = locale === "en" ? "en" : "es";
-                const text = p.copy[lang]?.title ? p.copy[lang] : p.copy.es;
-                const path = href(`/proyectos/${p.id}`);
-                return (
-                  <li key={p.id} className="ln-project">
-                    {media ? (
-                      <Link href={path} className="ln-project-media" aria-label={text.title} tabIndex={-1}>
-                        {media.kind === "video" ? (
-                          <DemoVideo name={media.name} label={media.alt[lang]} />
-                        ) : (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={media.src} alt={media.alt[lang]} width={960} height={600} loading="lazy" decoding="async" className="demo-video" />
-                        )}
-                      </Link>
-                    ) : null}
-                    <h3 className="ln-project-title">
-                      {p.icon ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={thumb(p.icon)} alt="" width={24} height={24} loading="lazy" decoding="async" className="ln-project-icon" />
-                      ) : null}
-                      <Link href={path} className="ln-project-link">{text.title}</Link>
-                    </h3>
-                    <p className="ln-project-body">{text.body}</p>
-                  </li>
-                );
-              })}
-            </ul>
-            <Link href={href("/proyectos")} className="ln-recipe-link"><CopyText copyKey="landing.home.projects.more" value={c.projects.more} /> ▸</Link>
-          </section>
-        ) : null}
 
         <section id="sobre-mi" className="ln-section hm-anchor" aria-labelledby="ln-about">
           <h2 id="ln-about" className="ln-h2"><CopyText copyKey="landing.more.about.title" value={m.about.title} /></h2>
@@ -196,12 +118,6 @@ export function HomeView({ projects = [] }: { projects?: HomeProject[] }) {
           </nav>
         </section>
 
-        <section className="ln-closing" ref={closingRef}>
-          <CopyText as="h2" className="ln-closing-title" copyKey="landing.home.end.title" value={c.end.title} />
-          <CopyText as="p" className="ln-body" copyKey="landing.home.end.body" value={c.end.body} />
-          <ContactTrigger className="hm-cta-link ln-btn" data-testid="closing-cta"><CopyText copyKey="landing.home.end.cta" value={c.end.cta} /></ContactTrigger>
-        </section>
-
         <p className="hm-agents">
           <CopyText copyKey="landing.home.agents.lead" value={c.agents.lead} />{" "}
           <a href="/llms.txt" className="hm-agents-link"><CopyText copyKey="landing.home.agents.link" value={c.agents.link} /></a>
@@ -211,11 +127,10 @@ export function HomeView({ projects = [] }: { projects?: HomeProject[] }) {
       <div className={stickyOn ? "ln-sticky is-on" : "ln-sticky"} aria-hidden={!stickyOn}>
         <ContactTrigger className="hm-cta-link ln-btn" tabIndex={stickyOn ? 0 : -1} data-testid="sticky-cta">{c.hero.ctaHire}</ContactTrigger>
       </div>
-      <footer className="hm-footer">
+      <footer className="hm-footer" ref={closingRef}>
         <NewsletterForm />
         <NewsletterCall />
         <nav className="hm-footer-links" aria-label="Social">
-          <Link href={href("/recetas")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.recipes" value={c.footer.recipes} /></Link>
           <Link href={href("/servicios")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.services" value={c.footer.services} /></Link>
           <Link href={href("/proyectos")} className="hm-footer-blog">{t.sections.projects}</Link>
           <Link href={href("/blog")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.blog" value={c.footer.blog} /></Link>

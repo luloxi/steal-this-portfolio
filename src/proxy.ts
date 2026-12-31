@@ -123,6 +123,13 @@ export default async function proxy(request: NextRequest) {
 
 async function route(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
+  const removed = pathname.match(/^\/(en\/)?(?:recetas|recipes)(?:\/.*)?$/);
+  if (removed) {
+    const url = request.nextUrl.clone();
+    url.pathname = removed[1] ? "/en" : "/";
+    url.search = "";
+    return NextResponse.redirect(url, 301);
+  }
   const retired = retiredHireRedirect(pathname);
   if (retired) {
     const url = request.nextUrl.clone();

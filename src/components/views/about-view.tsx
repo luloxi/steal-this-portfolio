@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentType } from "react";
+import { PersonalProjects, type HomeProject } from "@/components/personal-projects";
 import Image from "next/image";
 import { CpRow } from "@/components/cp-row";
 import { BuidlGuidlIcon } from "@/components/icons/brands";
@@ -74,7 +75,7 @@ const platforms = [
  * Sobre mí (/sobre-mi, /en/about). `publications` comes from the server
  * (D1 over the code defaults); hidden ones only reach the admin in edit mode.
  */
-export function AboutView({ publications }: { publications: readonly Publication[] }) {
+export function AboutView({ publications, projects = [] }: { publications: readonly Publication[]; projects?: HomeProject[] }) {
   const { t, href } = useLocale();
   const settings = useSiteSettings();
   const editOn = useEditMode();
@@ -179,6 +180,8 @@ export function AboutView({ publications }: { publications: readonly Publication
             ) : null}
           </div>
         </div>
+
+        <PersonalProjects projects={projects} />
 
         <section aria-labelledby="about-tastes" className="space-y-3">
           <h2 id="about-tastes" className="about-tastes-h">
