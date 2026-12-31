@@ -160,7 +160,11 @@
   .neon-panel {
     border: 1px solid color-mix(in oklab, var(--accent) 28%, transparent);
     background:
-      var(--mt-card);
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--surface) 92%, transparent),
+        color-mix(in oklab, var(--neon-crimson) 8%, transparent)
+      );
     box-shadow:
       0 0 0 1px color-mix(in oklab, var(--neon-orange) 8%, transparent) inset,
       0 0 24px color-mix(in oklab, var(--neon-crimson) 12%, transparent);
@@ -178,7 +182,11 @@
   :root:not(.dark) .neon-panel {
     border-color: color-mix(in oklab, var(--accent) 32%, transparent);
     background:
-      var(--mt-card);
+      linear-gradient(
+        145deg,
+        color-mix(in oklab, #ffffff 94%, transparent) 0%,
+        color-mix(in oklab, var(--neon-crimson) 8%, #ffffff) 100%
+      );
     box-shadow:
       0 1px 0 color-mix(in oklab, #ffffff 70%, transparent) inset,
       0 1px 2px var(--light-ink),
@@ -338,7 +346,12 @@
 .cp-nav-scan {
   position: absolute;
   inset: 0;
-  background: transparent;
+  background: linear-gradient(
+    100deg,
+    transparent 35%,
+    color-mix(in oklab, var(--cp-accent) 18%, transparent) 48%,
+    transparent 62%
+  );
   opacity: 0;
   transform: translateX(-40%);
   transition:
@@ -401,7 +414,12 @@
   right: 1.35rem;
   bottom: 0.3rem;
   height: 1px;
-  background: var(--mt-line);
+  background: linear-gradient(
+    90deg,
+    var(--cp-accent),
+    color-mix(in oklab, var(--cp-accent) 15%, transparent) 70%,
+    transparent
+  );
   opacity: 0.35;
   transition: opacity 0.2s ease, transform 0.2s ease;
   transform-origin: left center;
@@ -460,7 +478,11 @@
 
 :root:not(.dark) .cp-nav-item {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 88%, transparent),
+      color-mix(in oklab, var(--cp-accent) 10%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 28%, transparent),
     0 1px 2px var(--light-ink),
@@ -469,7 +491,11 @@
 
 :root:not(.dark) .cp-nav-item:hover {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 92%, transparent),
+      color-mix(in oklab, var(--cp-accent) 16%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 42%, transparent),
     0 2px 4px var(--light-ink),
@@ -585,7 +611,16 @@
     0 calc(100% - 12px)
   );
   background:
-    var(--mt-card);
+    radial-gradient(
+      90% 120% at 0% 50%,
+      color-mix(in oklab, var(--section-projects) 22%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--foreground) 8%, transparent),
+      color-mix(in oklab, var(--section-projects) 6%, transparent)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--section-projects) 35%, transparent),
     0 8px 28px color-mix(in oklab, var(--section-projects) 12%, transparent);
@@ -608,9 +643,17 @@
   inset: 0;
   opacity: 0.2;
   background-image:
-    none;
+    linear-gradient(
+      color-mix(in oklab, var(--section-projects) 35%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--section-projects) 35%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 18px 18px;
-  mask-image: none;
+  mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, black, transparent 75%);
 }
 
 .github-card-glow {
@@ -620,7 +663,11 @@
   top: -30%;
   width: 50%;
   height: 140%;
-  background: transparent;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--section-projects) 28%, transparent),
+    transparent 65%
+  );
   opacity: 0.7;
   transition: opacity 0.25s ease;
 }
@@ -699,7 +746,16 @@
 
 :root:not(.dark) .github-card {
   background:
-    var(--mt-card);
+    radial-gradient(
+      90% 120% at 0% 50%,
+      color-mix(in oklab, var(--section-projects) 12%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 94%, transparent),
+      color-mix(in oklab, var(--section-projects) 8%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--section-projects) 30%, transparent),
     0 1px 2px var(--light-ink),
@@ -936,7 +992,11 @@
 
 :root:not(.dark) .cp-row {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 90%, transparent),
+      color-mix(in oklab, var(--cp-accent) 9%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 26%, transparent),
     0 1px 2px var(--light-ink),
@@ -945,7 +1005,11 @@
 
 :root:not(.dark) .cp-row:hover {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 94%, transparent),
+      color-mix(in oklab, var(--cp-accent) 15%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 40%, transparent),
     0 2px 4px var(--light-ink),
@@ -982,7 +1046,11 @@
 
 :root:not(.dark) .cp-email {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 90%, transparent),
+      color-mix(in oklab, var(--cp-accent) 12%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 30%, transparent),
     0 8px 22px color-mix(in oklab, var(--cp-accent) 10%, transparent);
@@ -1033,7 +1101,11 @@
 
 :root:not(.dark) .projects-blog-cta {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 88%, transparent),
+      color-mix(in oklab, var(--section-blog) 16%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--section-blog) 36%, transparent),
     0 2px 4px var(--light-ink),
@@ -1159,7 +1231,12 @@
   display: block;
   width: 100%;
   height: 2px;
-  background: var(--mt-line);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--accent) 35%, transparent) 45%,
+    var(--accent) 100%
+  );
   box-shadow: 0 0 10px color-mix(in oklab, var(--accent) 40%, transparent);
 }
 
@@ -1285,7 +1362,11 @@
 
 :root:not(.dark) .cp-back-footer {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 90%, transparent),
+      color-mix(in oklab, var(--accent) 10%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--accent) 28%, transparent),
     0 1px 2px var(--light-ink),
@@ -1294,7 +1375,11 @@
 
 :root:not(.dark) .cp-back-footer:hover {
   background:
-    var(--mt-card);
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, #ffffff 94%, transparent),
+      color-mix(in oklab, var(--accent) 16%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent),
     0 10px 26px color-mix(in oklab, var(--accent) 14%, transparent);
@@ -1534,7 +1619,11 @@
 :root:not(.dark) .cp-panel,
 :root:not(.dark) .cp-accordion {
   background:
-    var(--mt-card);
+    linear-gradient(
+      145deg,
+      color-mix(in oklab, #ffffff 92%, transparent),
+      color-mix(in oklab, var(--cp-accent) 9%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 26%, transparent),
     0 1px 2px var(--light-ink),
@@ -1544,7 +1633,11 @@
 :root:not(.dark) .cp-accordion:hover,
 :root:not(.dark) .cp-accordion[data-open="true"] {
   background:
-    var(--mt-card);
+    linear-gradient(
+      145deg,
+      color-mix(in oklab, #ffffff 94%, transparent),
+      color-mix(in oklab, var(--cp-accent) 15%, #ffffff)
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 40%, transparent),
     0 2px 4px var(--light-ink),
@@ -1722,15 +1815,52 @@
 
 .cosmic-base {
   background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      color-mix(in oklab, var(--neon-crimson) 20%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 100% 100%,
+      color-mix(in oklab, var(--neon-orange) 14%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 0% 80%,
+      color-mix(in oklab, var(--neon-crimson) 12%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 30% 40%,
+      color-mix(in oklab, var(--neon-crimson) 10%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 75% 55%,
+      color-mix(in oklab, var(--neon-orange) 8%, transparent),
+      transparent 40%
+    ),
     var(--background);
 }
 
 .cosmic-grid {
   opacity: 0.12;
   background-image:
-    none;
+    linear-gradient(
+      color-mix(in oklab, var(--neon-crimson) 18%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--neon-crimson) 18%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 48px 48px;
-  mask-image: none;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    black,
+    transparent 75%
+  );
 }
 
 .dark .cosmic-grid {
@@ -1738,23 +1868,44 @@
 }
 
 .cosmic-vignette {
-  background: transparent;
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 45%,
+    transparent 40%,
+    color-mix(in oklab, var(--background) 88%, black) 100%
+  );
 }
 
 /* Light: soft dawn aurora + pearl vignette (not muddy black edges) */
 :root:not(.dark) .cosmic-base {
   background:
+    radial-gradient(
+      ellipse 85% 45% at 50% -14%,
+      color-mix(in oklab, var(--neon-crimson) 7%, transparent),
+      transparent 60%
+    ),
     var(--background);
 }
 
 :root:not(.dark) .cosmic-grid {
   opacity: 0.2;
   background-image:
-    none;
+    linear-gradient(
+      color-mix(in oklab, var(--neon-crimson) 22%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--neon-crimson) 22%, transparent) 1px,
+      transparent 1px
+    );
 }
 
 :root:not(.dark) .cosmic-vignette {
-  background: transparent;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 42%,
+    transparent 38%,
+    color-mix(in oklab, var(--background) 70%, #e4e7ec) 100%
+  );
 }
 
 /* Mobile: fewer layers / coarser grid = cheaper paints */
@@ -1765,11 +1916,26 @@
 
   .cosmic-base {
     background:
+      radial-gradient(
+        ellipse 90% 55% at 50% -8%,
+        color-mix(in oklab, var(--neon-crimson) 18%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 70% 45% at 100% 100%,
+        color-mix(in oklab, var(--neon-orange) 12%, transparent),
+        transparent 52%
+      ),
       var(--background);
   }
 
   :root:not(.dark) .cosmic-base {
     background:
+      radial-gradient(
+        ellipse 90% 40% at 50% -10%,
+        color-mix(in oklab, var(--neon-crimson) 6%, transparent),
+        transparent 60%
+      ),
       var(--background);
   }
 }
@@ -1954,7 +2120,12 @@
 /* Light chip: bright paper so it stays readable on dark UI */
 .cp-theme-swatch-light {
   background:
-    var(--mt-card);
+    linear-gradient(
+      145deg,
+      #ffffff 0%,
+      #fcf4f5 50%,
+      #fae8ea 100%
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, #a4503f 18%, transparent),
     0 0 0 1px color-mix(in oklab, #ffffff 55%, transparent);
@@ -1963,7 +2134,12 @@
 /* Extra punch in dark mode: pure white read as "light theme" */
 .dark .cp-theme-swatch-light {
   background:
-    var(--mt-card);
+    linear-gradient(
+      145deg,
+      #ffffff 0%,
+      #fff8f9 45%,
+      #fceef0 100%
+    );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, #fdb5bf 35%, transparent),
     0 0 0 1px color-mix(in oklab, #ffffff 70%, transparent),
@@ -1973,7 +2149,12 @@
 /* Dark chip: deep crimson (same family as dark site bg) */
 .cp-theme-swatch-dark {
   background:
-    var(--mt-card);
+    linear-gradient(
+      145deg,
+      #301014 0%,
+      #0e0607 55%,
+      #0a0405 100%
+    );
   box-shadow: inset 0 0 0 1px color-mix(in oklab, #fdb5bf 28%, transparent);
 }
 
@@ -2741,7 +2922,12 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 38%;
-  background: var(--mt-line);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--loader-accent),
+    transparent
+  );
   box-shadow: 0 0 10px color-mix(in oklab, var(--loader-accent) 45%, transparent);
   animation: cp-loader-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -2811,7 +2997,7 @@
   border: none;
   cursor: pointer;
   color: #1f1f1f;
-  background: var(--mt-card);
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
   clip-path: polygon(
     0 0,
     calc(100% - 10px) 0,
@@ -2871,6 +3057,7 @@
 
 :root:not(.dark) .cosmic-base {
   background:
+    radial-gradient(ellipse 85% 45% at 50% -14%, color-mix(in oklab, var(--accent) 6%, transparent), transparent 60%),
     var(--background);
 }
 
@@ -2879,7 +3066,11 @@
 }
 
 :root:not(.dark) .cosmic-vignette {
-  background: transparent;
+  background: radial-gradient(
+    ellipse 80% 75% at 50% 40%,
+    transparent 45%,
+    color-mix(in oklab, #e4e7ec 60%, transparent) 100%
+  );
 }
 
 :root:not(.dark) .neon-text,
@@ -2898,7 +3089,11 @@
 
 :root:not(.dark) .cp-nav-item,
 :root:not(.dark) .cp-row {
-  background: var(--mt-card);
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    color-mix(in oklab, var(--cp-accent) 9%, #ffffff)
+  );
   box-shadow:
     inset 0 0 0 1.5px color-mix(in oklab, var(--cp-accent) 50%, transparent),
     0 2px 0 color-mix(in oklab, var(--cp-accent) 35%, transparent),
@@ -2907,7 +3102,11 @@
 
 :root:not(.dark) .cp-nav-item:hover,
 :root:not(.dark) .cp-row:hover {
-  background: var(--mt-card);
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    color-mix(in oklab, var(--cp-accent) 15%, #ffffff)
+  );
   box-shadow:
     inset 0 0 0 1.5px var(--cp-accent),
     0 3px 0 color-mix(in oklab, var(--cp-accent) 55%, transparent),
@@ -2935,7 +3134,11 @@
 
 :root:not(.dark) .cp-panel,
 :root:not(.dark) .cp-accordion {
-  background: var(--mt-card);
+  background: linear-gradient(
+    160deg,
+    #ffffff,
+    color-mix(in oklab, var(--cp-accent) 6%, #f4f5f8)
+  );
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--cp-accent) 35%, transparent),
     0 2px 4px color-mix(in oklab, #7a2e1a 8%, transparent),
@@ -3020,7 +3223,7 @@ span.md-copy { display: inline; }
 .md-copy .md-h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.3; margin-top: 1.2rem; color: var(--foreground); }
 .md-copy .md-h4 { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 1rem; color: #a4503f; }
 .md-copy > :first-child { margin-top: 0; }
-.md-copy .md-hr { border: 0; height: 1px; margin: 1.4rem 0; background: var(--mt-line); }
+.md-copy .md-hr { border: 0; height: 1px; margin: 1.4rem 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, #a4503f 70%, transparent), transparent); }
 .md-copy .md-ul { list-style: disc; padding-left: 1.3rem; }
 .md-copy .md-ol { list-style: decimal; padding-left: 1.3rem; }
 .md-copy li { line-height: 1.6; color: var(--muted); }
@@ -3420,7 +3623,7 @@ body.ie-off .ie-row-pencil { display: none; }
 /* Page title centered */
 .cp-page-title-center { margin-left: 0 !important; margin-right: 0; text-align: center; align-items: center; }
 .cp-page-title-center .cp-page-title-mark {
-  background: var(--mt-line);
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
 }
 
 /* Sobre mí accordion headers: clearly visible buttons, per-theme fill
@@ -3443,8 +3646,8 @@ body.ie-off .ie-row-pencil { display: none; }
 .md-acc-inner { transition: min-height .45s cubic-bezier(.2,.8,.2,1); }
 .md-acc-peek > .md-acc-panel .md-acc-inner {
   min-height: 72px;
-  -webkit-mask-image: none;
-  mask-image: none;
+  -webkit-mask-image: linear-gradient(#000 20%, transparent);
+  mask-image: linear-gradient(#000 20%, transparent);
 }
 .md-acc-peek > .md-acc-panel .md-acc-body { opacity: 0.9; }
 @media (prefers-reduced-motion: reduce) {
@@ -3555,7 +3758,14 @@ body.ie-off .ie-row-pencil { display: none; }
 .cp-topbar-fade {
   position: fixed; z-index: 45; top: 0; left: 0; right: 0; height: 92px;
   pointer-events: none;
-  background: var(--mt-card);
+  background: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    var(--background) 48%,
+    color-mix(in srgb, var(--background) 80%, transparent) 64%,
+    color-mix(in srgb, var(--background) 40%, transparent) 82%,
+    transparent 100%
+  );
 }
 @media (min-width: 640px) { .cp-topbar-fade { height: 104px; } }
 .cp-topbar-back { z-index: 50; }
@@ -3603,7 +3813,8 @@ body.ie-off .ie-row-pencil { display: none; }
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   opacity: 0; transition: opacity 0.25s ease;
   background:
-    var(--mt-card);
+    radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), color-mix(in oklab, #ffffff 22%, transparent) 0%, transparent 46%),
+    linear-gradient(115deg, transparent 20%, color-mix(in oklab, #22d3ee 10%, transparent) calc(var(--hx, 50%) - 10%), color-mix(in oklab, #f472b6 10%, transparent) var(--hx, 50%), color-mix(in oklab, #facc15 8%, transparent) calc(var(--hx, 50%) + 10%), transparent 80%);
   mix-blend-mode: screen;
 }
 :root:not(.dark) .holo-sheen { mix-blend-mode: multiply; opacity: 0; }
@@ -3622,7 +3833,7 @@ body.ie-off .ie-row-pencil { display: none; }
 .read-progress.is-on { opacity: 1; }
 .read-progress-bar {
   height: 100%; width: 100%; transform: scaleX(0); transform-origin: left center;
-  background: var(--mt-line);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--section-blog) 50%, transparent), var(--section-blog));
   box-shadow: 0 0 8px color-mix(in oklab, var(--section-blog) 60%, transparent);
 }
 @media (min-width: 640px) { .read-progress { top: 66px; } }
@@ -3637,7 +3848,7 @@ body.ie-off .ie-row-pencil { display: none; }
 }
 .tl-list.tl-draw::before { background: color-mix(in oklab, var(--foreground) 10%, transparent); }
 .tl-list.tl-draw::after {
-  background: var(--mt-line);
+  background: linear-gradient(to bottom, var(--section-projects), var(--section-about));
   box-shadow: 0 0 10px color-mix(in oklab, var(--section-about) 55%, transparent);
   transform-origin: top center; transform: scaleY(var(--tl-p, 0));
 }
@@ -3725,14 +3936,14 @@ body.ie-off .ie-row-pencil { display: none; }
   position: relative; overflow: hidden; isolation: isolate;
   display: flex; align-items: center; gap: 1rem; width: 100%; box-sizing: border-box;
   margin-top: 2rem; padding: 1.15rem 1.35rem; border-radius: 20px; text-decoration: none;
-  background: var(--mt-card); color: #ffa860;
+  background: linear-gradient(135deg, #24498f 0%, #1b3870 100%); color: #ffa860;
   border: 2px solid #ffa860;
   animation: call-cta-rev 2.6s ease-in-out infinite;
   transition: transform .2s ease, filter .2s ease;
 }
 .call-cta::after {
   content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: -1; pointer-events: none;
-  background: var(--mt-line);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .16), transparent);
   animation: call-cta-sheen 4.5s ease-in-out infinite;
 }
 .call-cta:hover, .call-cta:focus-visible { transform: translateY(-2px) scale(1.01); filter: brightness(1.08); }
@@ -3751,7 +3962,7 @@ body.ie-off .ie-row-pencil { display: none; }
 .call-cta-arrow { flex: none; font-size: 1.5rem; font-weight: 800; transition: transform .2s ease; }
 .call-cta:hover .call-cta-arrow { transform: translateX(4px); }
 :root:not(.dark) .call-cta {
-  background: var(--mt-card); color: #004d5c; border-color: #0099b3;
+  background: linear-gradient(135deg, #ecb180 0%, #e09d6e 100%); color: #004d5c; border-color: #0099b3;
   text-shadow: 0 1px 0 rgb(255 255 255 / .28);
   animation-name: call-cta-rev-cyan;
 }
@@ -3866,12 +4077,12 @@ body.ie-off .ie-row-pencil { display: none; }
 /* r17: "Tecnologías mencionadas" stands out (intentional container exception). */
 .cp-shell-reading .research-topics {
   padding: 1.25rem 1.25rem 1.4rem; border-radius: 14px;
-  background: var(--mt-card);
+  background: linear-gradient(135deg, rgba(0,164,239,.10), rgba(255,138,30,.08));
   border: 1px solid rgba(0,164,239,.35);
   box-shadow: 0 0 0 1px rgba(255,138,30,.10) inset, 0 8px 28px -12px rgba(0,164,239,.45);
 }
 :root:not(.dark) .cp-shell-reading .research-topics {
-  background: var(--mt-card);
+  background: linear-gradient(135deg, #e3f6ff, #fff1e3);
   border-color: rgba(0,120,200,.35);
   box-shadow: 0 10px 30px -14px rgba(0,120,200,.45);
 }
@@ -3879,11 +4090,11 @@ body.ie-off .ie-row-pencil { display: none; }
 /* r17: section dividers: cyan with glow. */
 .blog-hr, .md-copy .md-hr {
   border: 0 !important; height: 2px !important; margin: 2rem 0 !important;
-  background: var(--mt-line) !important;
+  background: linear-gradient(90deg, transparent, #00d4ff 15%, #00d4ff 85%, transparent) !important;
   box-shadow: 0 0 10px rgba(0,212,255,.75), 0 0 22px rgba(0,212,255,.4);
 }
 :root:not(.dark) .blog-hr, :root:not(.dark) .md-copy .md-hr {
-  background: var(--mt-line) !important;
+  background: linear-gradient(90deg, transparent, #0090c8 15%, #0090c8 85%, transparent) !important;
   box-shadow: 0 0 8px rgba(0,144,200,.55), 0 0 18px rgba(0,180,240,.35);
 }
 
@@ -3912,14 +4123,14 @@ body.ie-off .ie-row-pencil { display: none; }
 .hire-hours { font-size: 1.1rem; letter-spacing: 0; color: var(--o); font-weight: 800; text-shadow: 0 0 12px color-mix(in srgb, var(--o) 45%, transparent); }
 .hire-seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--cy) 40%, transparent); }
 .hire-seg-btn { padding: .6rem; border-radius: 9px; font-weight: 700; color: var(--muted); transition: all .2s; }
-.hire-seg-btn[aria-checked="true"] { color: #111; background: var(--mt-card); box-shadow: 0 0 18px color-mix(in srgb, var(--cy) 50%, transparent); }
-:root:not(.dark) .hire-seg-btn[aria-checked="true"] { color: #fff; background: var(--mt-card); }
+.hire-seg-btn[aria-checked="true"] { color: #111; background: linear-gradient(135deg, var(--cy), color-mix(in srgb, var(--cy) 60%, #fff)); box-shadow: 0 0 18px color-mix(in srgb, var(--cy) 50%, transparent); }
+:root:not(.dark) .hire-seg-btn[aria-checked="true"] { color: #fff; background: linear-gradient(135deg, var(--cy), #006b85); }
 /* Track: the fill % comes from --range-p (a plain custom property; a registered --p elsewhere broke it).
    The input is 28px tall so the thumb is a touch target; the painted track stays 6px. */
 .hire-range { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; outline: none; }
 .hire-range:disabled { cursor: not-allowed; }
-.hire-range::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--mt-card); }
-.hire-range::-moz-range-track { height: 6px; border: 0; border-radius: 99px; background: var(--mt-card); }
+.hire-range::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--cy), var(--o) var(--range-p, 0%), color-mix(in srgb, var(--muted) 30%, transparent) var(--range-p, 0%)); }
+.hire-range::-moz-range-track { height: 6px; border: 0; border-radius: 99px; background: linear-gradient(90deg, var(--cy), var(--o) var(--range-p, 0%), color-mix(in srgb, var(--muted) 30%, transparent) var(--range-p, 0%)); }
 .hire-hours-row { display: flex; align-items: center; gap: .9rem; }
 .hire-hours-input { width: 4.2rem; flex: none; font: inherit; font-family: var(--font-mono, monospace); font-size: 1rem; font-weight: 800; text-align: center;
   color: var(--o); background: transparent; border: 1px solid color-mix(in srgb, var(--o) 45%, transparent); border-radius: 10px; padding: .4rem .3rem;
@@ -3953,13 +4164,13 @@ body.ie-off .ie-row-pencil { display: none; }
 .hire-toggle:focus-visible { outline: 2px solid var(--cy); outline-offset: 3px; border-radius: 8px; }
 /* The receipt is the one purposeful container. */
 .hire-receipt { position: relative; padding: 1.1rem 1.2rem; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cy) 40%, transparent);
-  background: var(--mt-card);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cy) 9%, transparent), color-mix(in srgb, var(--o) 9%, transparent));
   box-shadow: 0 10px 34px -16px color-mix(in srgb, var(--cy) 60%, transparent); }
-:root:not(.dark) .hire-receipt { background: var(--mt-card); }
+:root:not(.dark) .hire-receipt { background: linear-gradient(135deg, #e3f6ff, #fff1e3); }
 .hire-receipt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
 /* Quote card title: reads as a heading; a short glowing underline instead of the old dashed pill. */
 .hire-receipt-title { margin: 0; font-family: var(--font-orbitron), var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: .06em; color: var(--o);
-  padding-bottom: .3rem; background: var(--mt-card); text-shadow: 0 0 14px color-mix(in srgb, var(--o) 35%, transparent); }
+  padding-bottom: .3rem; background: linear-gradient(90deg, var(--o), transparent) bottom left / 2.2rem 2px no-repeat; text-shadow: 0 0 14px color-mix(in srgb, var(--o) 35%, transparent); }
 .hire-receipt-mode { font-size: .78rem; color: var(--muted); }
 .hire-breakdown { margin: 0 0 .7rem; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hire-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: .88rem; }
@@ -4037,16 +4248,16 @@ body.ie-off .ie-row-pencil { display: none; }
    Contactar and Enviar (.hire-cta) and the page pills are painted in buttons.css. */
 .hire-btn { --snot: #7CFF3A; position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: .6rem;
   width: 100%; padding: .95rem 1.6rem 1.05rem; border-radius: 999px; text-decoration: none;
-  background: var(--mt-card); color: #fff; border: 2px solid var(--snot);
+  background: linear-gradient(135deg, #8A3DFF, #B46CFF); color: #fff; border: 2px solid var(--snot);
   font-family: var(--font-orbitron), var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase;
   text-shadow: 0 0 10px rgb(255 255 255 / .35);
   box-shadow: 0 0 14px 2px color-mix(in srgb, var(--snot) 80%, transparent), 0 0 38px 8px color-mix(in srgb, var(--snot) 45%, transparent);
   animation: hire-btn-glow 2.8s ease-in-out infinite; transition: transform .2s ease, filter .2s ease; }
-:root:not(.dark) .hire-btn { --snot: #2FC400; background: var(--mt-card); }
+:root:not(.dark) .hire-btn { --snot: #2FC400; background: linear-gradient(135deg, #6A1FD6, #7A2FE0); }
 .hire-btn:hover, .hire-btn:focus-visible { transform: translateY(-2px) scale(1.02); filter: brightness(1.1); }
 .hire-btn:focus-visible { outline: 3px solid var(--snot); outline-offset: 4px; }
 .hire-btn-rainbow { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; z-index: -1; pointer-events: none;
-  background: var(--mt-card); background-size: 200% 100%;
+  background: linear-gradient(90deg, var(--cta-rainbow)); background-size: 200% 100%;
   animation: hire-btn-rainbow 2.4s linear infinite; }
 @keyframes hire-btn-rainbow { to { background-position: -200% 0; } }
 @keyframes hire-btn-glow { 50% { box-shadow: 0 0 20px 4px color-mix(in srgb, var(--snot) 95%, transparent), 0 0 56px 14px color-mix(in srgb, var(--snot) 55%, transparent); } }
@@ -4072,10 +4283,10 @@ body.ie-off .ie-row-pencil { display: none; }
   transition: transform .2s ease, filter .2s ease; }
 .hire-btn.hire-act { width: auto; padding: 0 1rem; font-size: .95rem; }
 .hire-act:hover, .hire-act:focus-visible { transform: translateY(-2px); filter: brightness(1.08); }
-.hire-act-call { background: var(--mt-card); color: #ffa860; border-color: #ffa860; }
+.hire-act-call { background: linear-gradient(135deg, #24498f, #1b3870); color: #ffa860; border-color: #ffa860; }
 .hire-act-contact { background: #ffa860; color: #24498f; border-color: #24498f; }
 .hire-act-call:focus-visible, .hire-act-contact:focus-visible { outline: 3px solid #ffa860; outline-offset: 3px; }
-:root:not(.dark) .hire-act-call { background: var(--mt-card); color: #004d5c; border-color: #0099b3; }
+:root:not(.dark) .hire-act-call { background: linear-gradient(135deg, #ecb180, #e09d6e); color: #004d5c; border-color: #0099b3; }
 :root:not(.dark) .hire-act-contact { background: #004d5c; color: #ecb180; border-color: #ecb180; }
 :root:not(.dark) .hire-act-call:focus-visible, :root:not(.dark) .hire-act-contact:focus-visible { outline-color: #004d5c; }
 @media (prefers-reduced-motion: reduce) { .hire-act { transition: none; } .hire-act:hover, .hire-act:focus-visible { transform: none; } }
@@ -4246,7 +4457,7 @@ fieldset:disabled :is(button, input, select, textarea, label) { cursor: not-allo
   display: inline; color: var(--foreground); text-decoration: none; cursor: pointer;
   font-weight: 700; font-size: 0.98rem; line-height: 1.4; overflow-wrap: anywhere;
 }
-.pub-title cite { font-style: normal; background-image: none; background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s; }
+.pub-title cite { font-style: normal; background-image: linear-gradient(var(--cp-accent), var(--cp-accent)); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s; }
 /* The whole entry is the link target (stretched), but buttons in edit mode stay on top. */
 .pub-title::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .pub-title:hover cite, .pub-title:focus-visible cite { background-size: 100% 1.5px; }
@@ -4429,9 +4640,9 @@ textarea.adm-input { resize: vertical; }
 }
 /* Referral signup still uses this .hire-btn fill.
    Contactar and Enviar (.hire-cta) are painted in buttons.css and do not use it. */
-.hire-btn { --snot: #ff4fd8; background: var(--mt-card); color: #0b0b12; border-color: transparent;
+.hire-btn { --snot: #ff4fd8; background: linear-gradient(135deg, #7c5cff, #ff4fd8); color: #0b0b12; border-color: transparent;
   text-shadow: none; box-shadow: 0 0 10px color-mix(in srgb, #ff4fd8 45%, transparent); animation: none; }
-:root:not(.dark) .hire-btn { --snot: #f4a99b; background: var(--mt-card); color: #2b2a33;
+:root:not(.dark) .hire-btn { --snot: #f4a99b; background: linear-gradient(135deg, #f7bcae, #f4a99b); color: #2b2a33;
   box-shadow: 0 2px 12px rgb(120 90 70 / 8%); }
 :root:not(.dark) .hire-btn-rainbow { display: none; }
 .hire-btn:focus-visible { outline-color: var(--snot); }
@@ -4613,26 +4824,45 @@ textarea.adm-input { resize: vertical; }
 .cosmic-base,
 :root:not(.dark) .cosmic-base {
   background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, color-mix(in oklab, var(--rk-4) var(--cosmic-top, 38%), transparent), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, color-mix(in oklab, var(--rk-1) var(--cosmic-bottom, 30%), transparent), transparent 70%),
     var(--background);
 }
 
 .rothko-field {
   pointer-events: none;
-  -webkit-mask-image: none;
-  mask-image: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
   animation: rothko-breathe 18s ease-in-out infinite alternate;
 }
 
 .rothko-field-a {
   inset: 6% 7% 8% 7%;
   opacity: var(--rk-a);
-  background: transparent;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--rk-1) 7%,
+    color-mix(in oklab, var(--rk-1) 75%, var(--rk-2)) 38%,
+    transparent 46%,
+    transparent 50%,
+    var(--rk-2) 57%,
+    color-mix(in oklab, var(--rk-2) 70%, var(--rk-3)) 88%,
+    transparent 100%
+  );
 }
 
 .rothko-field-b {
   inset: 15% 17% 27% 17%;
   opacity: var(--rk-b);
-  background: transparent;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in oklab, var(--rk-4) 80%, var(--rk-1)) 20%,
+    transparent 48%,
+    color-mix(in oklab, var(--rk-3) 80%, var(--rk-2)) 72%,
+    transparent 100%
+  );
   animation-duration: 24s;
   animation-direction: alternate-reverse;
 }
@@ -4669,14 +4899,14 @@ textarea.adm-input { resize: vertical; }
   box-shadow: 0 18px 40px -28px color-mix(in oklab, var(--accent) 60%, transparent); }
 .hire-form-card > .hm-h2 { margin-top: 0; }
 .hire-form-field input, .hire-form-field textarea { background: var(--background); }
-:root:not(.dark) .hire-form-card { background: var(--mt-card); border-color: #e3d7ff; }
+:root:not(.dark) .hire-form-card { background: linear-gradient(160deg, #fff4f1, #f3f0ff 55%, #eefaf6); border-color: #e3d7ff; }
 :root:not(.dark) .hire-form-field input, :root:not(.dark) .hire-form-field textarea { background: #ffffff; }
 :root.dark .hire-form-card { background: color-mix(in oklab, var(--surface) 80%, var(--accent) 8%); }
 :root.dark .hire-form-field input, :root.dark .hire-form-field textarea { background: color-mix(in oklab, var(--background) 85%, black); }
 
 /* Light theme titles: deep berry / plum so they stand out on the pastel fields (AA: berry ≈ 7:1, plum ≈ 9:1 on the light backgrounds). Dark keeps its neon accent. */
 :root:not(.dark) .cp-page-title-text { color: #a3195b; text-shadow: 0 1px 0 color-mix(in oklab, #ff6b5e 18%, transparent); }
-:root:not(.dark) .cp-page-title-mark { background: var(--mt-line); box-shadow: none; }
+:root:not(.dark) .cp-page-title-mark { background: linear-gradient(90deg, transparent 0%, #ff6b5e 45%, #a3195b 100%); box-shadow: none; }
 :root:not(.dark) .hm-h2 { color: #5e2590; }
 
 /* ── Opaque cards and panels (a11y) ───────────────────────────────
@@ -4729,7 +4959,7 @@ html:root:not(.dark) {
   --section-tastes: #b5317f;
 }
 
-:root:not(.dark) .md-copy .md-hr { background: var(--mt-line); }
+:root:not(.dark) .md-copy .md-hr { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent), transparent); }
 :root:not(.dark) .md-copy li::marker { color: var(--accent); }
 :root:not(.dark) .md-copy .md-quote { border-left-color: var(--accent); }
 :root:not(.dark) .md-acc-btn:focus-visible { outline-color: var(--accent); }

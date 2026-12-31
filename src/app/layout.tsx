@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { homeCopy } from "@/content/home-copy";
 import { Orbitron, Space_Grotesk } from "next/font/google";
+import { CosmicBg } from "@/components/cosmic-bg";
 import { SiteControls } from "@/components/site-controls";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { getRequestLocale, getServerPrefs } from "@/lib/prefs";
@@ -157,6 +158,7 @@ export default async function RootLayout({
           <ThemeProvider initialTheme={theme}>
             <LocaleProvider initialLocale={locale} overrides={overrides}>
               <ContactModalProvider>
+                <CosmicBg />
                 <AdminProvider isAdmin={isAdmin} signedIn={Boolean(viewer)}>
                   <SiteControls signedIn={Boolean(viewer)} image={viewer?.image} name={viewer?.name} />
                   <SiteOrderProvider initial={order}>
