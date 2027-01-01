@@ -56,6 +56,9 @@ export function HomeFeatures({ posts, projects }: { posts: HomePost[]; projects:
                   <span className="hf-post-text">
                     <time className="hf-date" dateTime={p.publishedAt}>{dateLabel(p.publishedAt, lang)}</time>
                     <h3>{p.title[lang] || p.title.es}</h3>
+                    {(p.summary[lang] || p.summary.es) ? (
+                      <p className="hf-post-excerpt">{p.summary[lang] || p.summary.es}</p>
+                    ) : null}
                   </span>
                 </Link>
               </li>

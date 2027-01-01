@@ -67,11 +67,29 @@ export function HomeView({ posts = [], projects = [] }: { posts?: HomePost[]; pr
     ...(site.githubHref ? [{ id: "github", label: "GitHub", href: site.githubHref }] : []),
   ];
 
+  const isEn = t.sections.projects === "Projects";
+  const heroTitle = site.legalName || "Lulox";
+  const heroLead = isEn
+    ? "AI and blockchain researcher. I help you figure out what works, what doesn't, and how to put it into practice."
+    : "Researcher en IA y blockchain. Te ayudo a entender qué sirve, qué no y cómo llevarlo a la práctica.";
+  const heroExplore = isEn ? "See how I can help" : "Ver en qué te puedo ayudar";
+
   return (
     <div className="hm hm-landing ln">
       <main className="hm-main ln-main">
-        <section id="servicios" className="ln-section hm-anchor" aria-label={c.services.title} ref={heroRef}>
-          <CopyText as="h1" className="ln-h2 ln-first" copyKey="landing.home.services.title" value={c.services.title} />
+        <section className="ln-hero-welcome" aria-label={heroTitle} ref={heroRef}>
+          <div className="ln-hero-inner">
+            <h1 className="ln-hero-name">{heroTitle}</h1>
+            <p className="ln-hero-sub">{heroLead}</p>
+            <div className="ln-hero-actions">
+              <a href="#servicios" className="ln-hero-link">{heroExplore} <span aria-hidden>↓</span></a>
+              <ContactTrigger className="hm-cta-link ln-btn">{c.hero.ctaHire}</ContactTrigger>
+            </div>
+          </div>
+        </section>
+
+        <section id="servicios" className="ln-section hm-anchor" aria-label={c.services.title}>
+          <CopyText as="h2" className="ln-h2" copyKey="landing.home.services.title" value={c.services.title} />
           <ol className="ln-services">
             {SERVICE_IDS.map((id, i) => {
               const it = c.services.items[i];
