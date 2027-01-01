@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { ContactTrigger } from "@/components/contact-modal";
 import { NewsletterCall, NewsletterForm } from "@/components/newsletter-form";
-import { HomeHeader } from "@/components/home-header";
 import { CopyText } from "@/components/copy-text";
 import { GitHubIcon, InstagramBrandIcon, LinkedInIcon, TelegramIcon, XIcon } from "@/components/icons/social";
 import { useSiteSettings } from "@/components/site-settings-context";
@@ -49,18 +48,12 @@ function useStickyCta() {
 
 /** Scrolling landing page. Theme and language controls stay fixed in the layout. */
 export function HomeView() {
-  const { t, href, locale, landing } = useLocale();
+  const { t, href, landing } = useLocale();
   const site = useSiteSettings();
   // Code defaults + edits saved from edit mode (D1 site_copy "landing.*").
   const c = landing.home;
   const m = landing.more;
   const { heroRef, closingRef, show: stickyOn } = useStickyCta();
-  const nav: { label: string; to: string; hire?: boolean }[] = [
-    { label: m.nav.services, to: href("/servicios") },
-    { label: m.nav.about, to: href("/sobre-mi") },
-    { label: m.nav.contact, to: href("/contacto") },
-    { label: m.nav.hire, to: href("/contacto"), hire: true },
-  ];
   // Old links to the removed landing sections land on their pages now.
   useEffect(() => {
     const to = ({ "#blog": "/blog" } as Record<string, string>)[window.location.hash];
@@ -74,7 +67,6 @@ export function HomeView() {
 
   return (
     <div className="hm hm-landing ln">
-      <HomeHeader items={nav} label={locale === "es" ? "Secciones" : "Sections"} menuLabel={locale === "es" ? "Menú" : "Menu"} homeHref={href("/")} />
       <main className="hm-main ln-main">
         <section id="servicios" className="ln-section hm-anchor" aria-label={c.services.title} ref={heroRef}>
           <CopyText as="h1" className="ln-h2 ln-first" copyKey="landing.home.services.title" value={c.services.title} />

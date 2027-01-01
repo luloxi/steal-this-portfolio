@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useLocale } from "@/i18n/locale-provider";
 import { ContactTrigger } from "@/components/contact-modal";
 
 export type HomeNavItem = { label: string; to: string; hire?: boolean };
@@ -16,6 +18,7 @@ export function HomeHeader({ items, label, menuLabel, homeHref }: { items: HomeN
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = (usePathname() ?? "/").replace(/\/+$/, "") || "/";
 
   useEffect(() => {
     const ids = items.filter((i) => i.to.startsWith("#")).map((i) => i.to.slice(1));
@@ -53,10 +56,11 @@ export function HomeHeader({ items, label, menuLabel, homeHref }: { items: HomeN
   const links = items.filter((i) => !i.hire);
   const hire = items.find((i) => i.hire);
   const linkProps = (i: HomeNavItem) => {
-    const isActive = i.to === `#${active}`;
+    const isPage = !i.to.startsWith("#") && (pathname === i.to || pathname.startsWith(i.to + "/"));
+    const isActive = isPage || i.to === `#${active}`;
     return {
       className: isActive ? "hh-link is-active" : "hh-link",
-      "aria-current": isActive ? ("location" as const) : undefined,
+      "aria-current": isActive ? (isPage ? ("page" as const) : ("location" as const)) : undefined,
       onClick: () => setOpen(false),
     };
   };
@@ -91,5 +95,21 @@ export function HomeHeader({ items, label, menuLabel, homeHref }: { items: HomeN
         {hire ? <ContactTrigger className="hh-hire" data-testid="header-contact-menu" onOpen={() => setOpen(false)}>{hire.label}</ContactTrigger> : null}
       </nav>
     </header>
+  );
+}
+
+/** Shared by every page through the root layout. */
+export function SiteHeader() {
+  const { href, locale, landing } = useLocale();
+  const pathname = usePathname();
+  const nav = landing.more.nav;
+  const items = useMemo<HomeNavItem[]>(() => [
+    { label: nav.services, to: href("/servicios") },
+    { label: nav.about, to: href("/sobre-mi") },
+    { label: nav.contact, to: href("/contacto") },
+    { label: nav.hire, to: href("/contacto"), hire: true },
+  ], [nav, href]);
+  return (
+    <HomeHeader key={pathname} items={items} label={locale === "es" ? "Secciones" : "Sections"} menuLabel={locale === "es" ? "Menú" : "Menu"} homeHref={href("/")} />
   );
 }

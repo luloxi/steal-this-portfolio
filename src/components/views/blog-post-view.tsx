@@ -69,10 +69,6 @@ function PostLayout({ post, slots, offer }: { post: BlogPost; slots?: Slots; off
     <PageShell
       reading
       title={t.blog.title}
-      backHref="/blog"
-      backLabel={t.blog.title}
-      footerHref="/blog"
-      footerLabel={t.blog.backToBlog}
     >
       <ReadingProgress target={articleRef} />
       {offer ? <EditModeOffer onEnable={offer} /> : null}

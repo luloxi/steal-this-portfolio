@@ -36,10 +36,6 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
       reading
       title={copy.title}
       hideTitle
-      backHref="/proyectos"
-      backLabel={t.projects.backToProjects}
-      footerHref="/proyectos"
-      footerLabel={t.projects.backToProjectsCta}
     >
       {project.widget === "pet" ? <ProjectPet /> : null}
       <div className="space-y-6">

@@ -3,6 +3,7 @@ import { homeCopy } from "@/content/home-copy";
 import { Orbitron, Space_Grotesk } from "next/font/google";
 import { CosmicBg } from "@/components/cosmic-bg";
 import { SiteControls } from "@/components/site-controls";
+import { SiteHeader } from "@/components/home-header";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { getRequestLocale, getServerPrefs } from "@/lib/prefs";
 import { getCopyOverrides } from "@/lib/site-copy";
@@ -24,6 +25,7 @@ import { getSiteSettings } from "@/lib/site-settings-db";
 import { localizedOgImage } from "@/lib/seo";
 import "./globals.css";
 import "./buttons.css";
+import "./site-header.css";
 import "./contact-modal.css";
 import "./newsletter.css";
 import "./metro.css";
@@ -162,6 +164,7 @@ export default async function RootLayout({
                 <AdminProvider isAdmin={isAdmin} signedIn={Boolean(viewer)}>
                   <SiteControls signedIn={Boolean(viewer)} image={viewer?.image} name={viewer?.name} />
                   <SiteOrderProvider initial={order}>
+                    <SiteHeader />
                     <div className="relative z-10">{children}</div>
                     {isAdmin ? <AdminPanel projectLabels={projectLabels} /> : null}
                     {NEWSLETTER_PROMPT_ENABLED ? <NewsletterPrompt /> : null}

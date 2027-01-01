@@ -45,7 +45,7 @@ export default function NewPostPage() {
     });
   }, [locale, pathname, router, setEditOn]);
   return (
-    <PageShell title={t.blog.title} backHref="/blog" backLabel={t.blog.title}>
+    <PageShell title={t.blog.title}>
       <p className="cp-prose">
         {error
           ? (locale === "es" ? `No se pudo crear el borrador (${error}).` : `Couldn't create the draft (${error}).`)
