@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { HomeView } from "@/components/views/home-view";
+import { getPublishedPosts } from "@/lib/blog";
+import { getPersonalProjects } from "@/lib/personal-projects";
 import { homeCopy } from "@/content/home-copy";
 import { servicesCopy } from "@/content/services-copy";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -12,6 +14,8 @@ import "./home.css";
 import "./showcase.css";
 import "./landing.css";
 import "./service-art.css";
+
+export const dynamic = "force-dynamic";
 
 /** Home share card: fixed service pitch (not the D1 site description). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,6 +42,21 @@ const KNOWS_ABOUT = {
 /** Landing: starts with the four services, then a short Sobre mí and the closing CTA. */
 export default async function HomePage() {
   const [locale, settings] = await Promise.all([getRequestLocale(), getSiteSettings()]);
+  const [published, projects] = await Promise.all([
+    getPublishedPosts().catch((err) => {
+      console.error("[home] blog", err);
+      return [];
+    }),
+    getPersonalProjects().catch((err) => {
+      console.error("[home] projects", err);
+      return [];
+    }),
+  ]);
+  const posts = published
+    .filter((p) => p.published)
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .slice(0, 3)
+    .map(({ slug, slugEn, publishedAt, title, summary }) => ({ slug, slugEn: slugEn ?? null, publishedAt, title, summary }));
   const c = homeCopy[locale];
   const svc = servicesCopy[locale];
   const graph = [
@@ -48,7 +67,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd graph={graph} />
-      <HomeView />
+      <HomeView posts={posts} projects={projects} />
     </>
   );
 }

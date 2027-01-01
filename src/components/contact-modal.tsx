@@ -179,16 +179,7 @@ export function ContactWays({
   );
 
   if (variant === "modal") {
-    if (step === "message") {
-      return (
-        <>
-          <button type="button" className="cm-back" onClick={() => setStep("choice")}>
-            {c.back}
-          </button>
-          {form}
-        </>
-      );
-    }
+    if (step === "message") return form;
     return <div className="cm-choices">{messageBtn}{callLink}</div>;
   }
 
@@ -262,7 +253,7 @@ function ContactModal({ step, setStep, onClose, prefill }: { step: Step; setStep
     <div className="cm-backdrop" onClick={onBackdrop} data-testid="contact-modal-backdrop">
       <div
         ref={dialogRef}
-        className="cm-dialog"
+        className={step === "message" ? "cm-dialog is-message" : "cm-dialog"}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -272,7 +263,7 @@ function ContactModal({ step, setStep, onClose, prefill }: { step: Step; setStep
         <button type="button" className="cm-close" onClick={onClose} aria-label={c.close} data-testid="contact-modal-close">
           <span aria-hidden="true">×</span>
         </button>
-        <h2 id={titleId} className="cm-title">{step === "message" ? c.messageTitle : c.chooseTitle}</h2>
+        <h2 id={titleId} className={step === "message" ? "cm-title sr-only" : "cm-title"}>{step === "message" ? c.messageTitle : c.chooseTitle}</h2>
         <ContactWays callHref={callHref} variant="modal" step={step} setStep={setStep} onCall={onClose} prefill={prefill} />
       </div>
     </div>

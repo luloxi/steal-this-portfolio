@@ -116,6 +116,34 @@ export const TALKS: readonly Talk[] = [
       link: "1st place with Sportsbook",
       after: " at the Think and Dev hackathon at Blockhouse, with a soccer betting dapp.",
     },
+    image: {
+      src: "/projects/sportsbook.png",
+      width: 128,
+      height: 128,
+      alt: { es: "Pelota de fútbol", en: "Soccer ball" },
+    },
+    photos: [],
+  },
+  {
+    url: "https://cename.com.ar",
+    date: "2026-11-28",
+    kind: "hackathon",
+    es: {
+      before: "Con mi cofundadora Katho (Katherine Fernanda) creamos ",
+      link: "CENAME",
+      after: " para certificar obras de arte en Stellar, y el 28/11/2026 salimos en segundo puesto en el hackathon Stellar Apex / Sin Coordenada, en Mendoza.",
+    },
+    en: {
+      before: "My cofounder Katho (Katherine Fernanda) and I built ",
+      link: "CENAME",
+      after: " to certify artworks on Stellar, and on 28/11/2026 we took second place at the Stellar Apex / Sin Coordenada hackathon in Mendoza.",
+    },
+    image: {
+      src: "/projects/cename.v1.png",
+      width: 512,
+      height: 512,
+      alt: { es: "Logo de CENAME", en: "CENAME logo" },
+    },
     photos: [],
   },
 ];

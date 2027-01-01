@@ -12,7 +12,7 @@ const ENDPOINT = "https://malito.lulox.com.ar/b/s/portfolio";
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "ok" | "error"; text: string };
 
 /** One field and one button. The result stays in view above the mobile keyboard. */
-export function NewsletterForm({ compact, onSubscribed, onDismiss, titleId }: { compact?: boolean; onSubscribed?: () => void; onDismiss?: () => void; titleId?: string } = {}) {
+export function NewsletterForm({ compact, onSubscribed, onDismiss, titleId, footer }: { footer?: boolean; compact?: boolean; onSubscribed?: () => void; onDismiss?: () => void; titleId?: string } = {}) {
   const { locale, landing } = useLocale();
   const n = landing.home.newsletter;
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -67,6 +67,8 @@ export function NewsletterForm({ compact, onSubscribed, onDismiss, titleId }: { 
 
   return (
     <form className={`nl-form${compact ? " is-compact" : ""}`} onSubmit={submit} noValidate data-testid="newsletter-form">
+      {footer ? null : (
+      <>
       <div className="nl-heading">
         <svg className="nl-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -75,8 +77,10 @@ export function NewsletterForm({ compact, onSubscribed, onDismiss, titleId }: { 
         <div id={titleId} className="nl-title"><CopyText copyKey="landing.home.newsletter.title" value={n.title} /></div>
       </div>
       <CopyText as="p" className="nl-description" copyKey="landing.home.newsletter.description" value={n.description} />
+      </>
+      )}
       <div className="nl-field">
-        <label className="nl-label" htmlFor={emailId}>{n.label}</label>
+        <label className={footer ? "nl-label sr-only" : "nl-label"} htmlFor={emailId}>{n.label}</label>
         <input
           ref={input}
           id={emailId}
@@ -85,7 +89,7 @@ export function NewsletterForm({ compact, onSubscribed, onDismiss, titleId }: { 
           inputMode="email"
           autoComplete="email"
           maxLength={254}
-          placeholder={n.placeholder}
+          placeholder={footer ? n.label : n.placeholder}
           className="nl-input"
           aria-invalid={state.kind === "error" && state.text === n.invalid ? true : undefined}
           aria-describedby={state.kind === "ok" || state.kind === "error" ? `${emailId}-status` : undefined}

@@ -96,6 +96,10 @@ export function AboutView({ publications, projects = [] }: { publications: reado
   const layout = parseLayout(about.layout, storyCount, about.timeline.length, 1, TALKS.length > 0 ? 1 : 0, TALKS.length);
   const recordsBySection = recordsAfterStory(layout);
   const talksPlaced = talksInTimeline(layout);
+  // CENAME sits above the research chapter as a standalone milestone card.
+  TALKS.forEach((talk, i) => {
+    if (talk.url === "https://cename.com.ar") talksPlaced.add(i);
+  });
 
   return (
     <PageShell title={about.title}>
@@ -141,7 +145,6 @@ export function AboutView({ publications, projects = [] }: { publications: reado
               copyKey="about.body"
               text={body}
               sections
-              newestFirst
               afterSection={(si) => (
                 <>
                   {(recordsBySection.get(si) ?? []).map((r, ri, recs) => {

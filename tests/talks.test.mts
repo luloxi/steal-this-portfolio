@@ -25,7 +25,7 @@ test("talk dates format like experience periods", () => {
 
 
 test("milestone kinds and internal links", () => {
-  assert.deepEqual(TALKS.map((t) => t.kind ?? "talk"), ["talk", "project", "hackathon", "hackathon"]);
+  assert.deepEqual(TALKS.map((t) => t.kind ?? "talk"), ["talk", "project", "hackathon", "hackathon", "hackathon"]);
   assert.equal(isInternalUrl("/proyectos/mochi"), true);
   assert.equal(isInternalUrl("https://github.com/luloxi/Sportsbook"), false);
   assert.equal(localizePath("en", "/proyectos/punksociety"), "/en/projects/punksociety");

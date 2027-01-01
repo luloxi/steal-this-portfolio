@@ -120,28 +120,30 @@ export function HireForm({ c, callUrl, idPrefix = "hire", compact = false, onInt
         <input type="hidden" name="next" value={href("/contacto")} />
         <div ref={tsBox} className="hire-turnstile" />
         <div className="hire-form-actions">
-          <button type="submit" className="hire-btn hire-cta hire-form-send" disabled={state === "sending" || !message.trim() || !token} data-testid={idPrefix === "hire" ? "hire-send" : `${idPrefix}-send`}>
-            <span className="hire-btn-label">{state === "sending" ? f.sending : f.send}</span>
-          </button>
+          <div className="hire-form-send-row">
+            <p className="hire-form-foot">
+              {f.reply}{" "}
+              <Link
+                href={href("/privacidad")}
+                className="hire-privacy"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  onInternalNav?.();
+                }}
+              >{f.privacy}</Link>
+              {callUrl ? (
+                <>
+                  {" "}
+                  <a href={callUrl} target="_blank" rel="noopener noreferrer" data-testid="hire-call-cta">{f.call}</a>
+                </>
+              ) : null}
+            </p>
+              <button type="submit" className="hire-btn hire-cta hire-form-send" disabled={state === "sending" || !message.trim() || !token} data-testid={idPrefix === "hire" ? "hire-send" : `${idPrefix}-send`}>
+                <span className="hire-btn-label">{state === "sending" ? f.sending : f.send}</span>
+              </button>
+          </div>
           <p ref={status} className="hire-form-status" role="status">{state === "ok" ? f.ok : state === "error" ? err : ""}</p>
         </div>
-        <p className="hire-form-foot">
-          {f.reply}{" "}
-          <Link
-            href={href("/privacidad")}
-            className="hire-privacy"
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              onInternalNav?.();
-            }}
-          >{f.privacy}</Link>
-          {callUrl ? (
-            <>
-              {" "}
-              <a href={callUrl} target="_blank" rel="noopener noreferrer" data-testid="hire-call-cta">{f.call}</a>
-            </>
-          ) : null}
-        </p>
       </form>
     </div>
   );

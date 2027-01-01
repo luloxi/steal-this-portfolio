@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, type ComponentType } from "react";
 import { ContactTrigger } from "@/components/contact-modal";
 import { NewsletterCall, NewsletterForm } from "@/components/newsletter-form";
 import { CopyText } from "@/components/copy-text";
+import { HomeFeatures, type HomePost } from "@/components/home-features";
+import type { HomeProject } from "@/components/personal-projects";
 import { GitHubIcon, InstagramBrandIcon, LinkedInIcon, TelegramIcon, XIcon } from "@/components/icons/social";
 import { useSiteSettings } from "@/components/site-settings-context";
 import { SERVICE_IDS } from "@/content/home-copy";
@@ -47,18 +49,17 @@ function useStickyCta() {
 }
 
 /** Scrolling landing page. Theme and language controls stay fixed in the layout. */
-export function HomeView() {
+export function HomeView({ posts = [], projects = [] }: { posts?: HomePost[]; projects?: HomeProject[] } = {}) {
   const { t, href, landing } = useLocale();
   const site = useSiteSettings();
   // Code defaults + edits saved from edit mode (D1 site_copy "landing.*").
   const c = landing.home;
   const m = landing.more;
   const { heroRef, closingRef, show: stickyOn } = useStickyCta();
-  // Old links to the removed landing sections land on their pages now.
+  // Fallback when the corresponding landing section has no visible content.
   useEffect(() => {
-    const to = ({ "#blog": "/blog" } as Record<string, string>)[window.location.hash];
-    if (to) window.location.replace(href(to));
-    if (window.location.hash === "#proyectos") window.location.replace(href("/sobre-mi") + "#proyectos");
+    if (window.location.hash === "#blog" && !document.getElementById("blog")) window.location.replace(href("/blog"));
+    if (window.location.hash === "#proyectos" && !document.getElementById("proyectos")) window.location.replace(href("/sobre-mi") + "#proyectos");
   }, [href]);
   const socials = [
     ...site.socials.filter((s) => s.id !== "github"),
@@ -70,14 +71,12 @@ export function HomeView() {
       <main className="hm-main ln-main">
         <section id="servicios" className="ln-section hm-anchor" aria-label={c.services.title} ref={heroRef}>
           <CopyText as="h1" className="ln-h2 ln-first" copyKey="landing.home.services.title" value={c.services.title} />
-          <CopyText as="p" className="ln-note" copyKey="landing.home.services.note" value={c.services.note} />
           <ol className="ln-services">
             {SERVICE_IDS.map((id, i) => {
               const it = c.services.items[i];
               return (
                 <li key={id}>
                   <Link href={`${href("/servicios")}#${id}`} className="ln-service" data-id={id} data-testid={`service-${id}`}>
-                    <span className="ln-service-n" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                     <span className="ln-service-text">
                       <CopyText as="h3" className="ln-service-title" copyKey={`landing.home.services.items.${i}.title`} value={it.title} />
                       <CopyText as="p" className="ln-service-body" copyKey={`landing.home.services.items.${i}.body`} value={it.body} />
@@ -89,6 +88,8 @@ export function HomeView() {
             })}
           </ol>
         </section>
+
+        <HomeFeatures posts={posts} projects={projects} />
 
         <section id="sobre-mi" className="ln-section hm-anchor" aria-labelledby="ln-about">
           <h2 id="ln-about" className="ln-h2"><CopyText copyKey="landing.more.about.title" value={m.about.title} /></h2>
@@ -120,8 +121,7 @@ export function HomeView() {
         <ContactTrigger className="hm-cta-link ln-btn" tabIndex={stickyOn ? 0 : -1} data-testid="sticky-cta">{c.hero.ctaHire}</ContactTrigger>
       </div>
       <footer className="hm-footer" ref={closingRef}>
-        <NewsletterForm />
-        <NewsletterCall />
+        <NewsletterForm footer />
         <nav className="hm-footer-links" aria-label="Social">
           <Link href={href("/servicios")} className="hm-footer-blog"><CopyText copyKey="landing.home.footer.services" value={c.footer.services} /></Link>
           <Link href={href("/proyectos")} className="hm-footer-blog">{t.sections.projects}</Link>
@@ -136,10 +136,13 @@ export function HomeView() {
             );
           })}
         </nav>
+        <div className="hm-footer-actions">
+        <NewsletterCall />
         <a className="hm-steal" href="https://github.com/luloxi/steal-this-portfolio" target="_blank" rel="noopener noreferrer">
           <GitHubIcon className="hm-steal-icon" />
           {t.ui.stealPortfolio}
         </a>
+        </div>
       </footer>
     </div>
   );

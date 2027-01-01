@@ -175,3 +175,16 @@
 .contact-ways .hire-form-foot a,
 .contact-ways button { cursor: pointer; }
 #hire-form-panel { scroll-margin-top: 5.5rem; }
+
+/* Choice spacing and shared message form (Hablemos and Servicios) */
+html:root:root body .cm-title:not(.sr-only) { margin-bottom: 24px !important; }
+html:root:root body .cm-dialog.is-message { padding-top: 3.75rem; }
+html:root:root body .hire-form-actions { display:flex; flex-direction:column; align-items:stretch; gap: .6rem; }
+.hire-form-send-row { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:16px; }
+.hire-form-send-row .hire-form-foot { flex:1 1 auto; min-width:0; margin:0; font-size:.85rem; color:var(--muted); }
+html:root:root body .hire-form .hire-form-send-row .hire-form-send.hire-cta { flex:0 0 auto; width:auto !important; min-width:6.5rem; }
+html:root:root body .hire-form-status { flex:none; }
+@media (max-width: 360px) {
+  .hire-form-send-row { flex-direction:column; align-items:stretch; gap:10px; }
+  html:root:root body .hire-form .hire-form-send-row .hire-form-send.hire-cta { width:100% !important; }
+}
