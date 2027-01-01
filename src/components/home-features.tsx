@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { DemoVideo } from "@/components/demo-video";
-import type { HomeProject } from "@/components/personal-projects";
+import { ProjectLinks, type HomeProject } from "@/components/personal-projects";
 import { useSectionShown } from "@/components/site-order-context";
 import { PROJECT_MEDIA } from "@/content/project-media";
 import { thumb } from "@/lib/thumbs";
@@ -16,6 +16,7 @@ export type HomePost = {
   publishedAt: string;
   title: Record<Locale, string>;
   summary: Record<Locale, string>;
+  coverImage?: string;
 };
 
 function dateLabel(date: string, locale: Locale) {
@@ -34,17 +35,28 @@ export function HomeFeatures({ posts, projects }: { posts: HomePost[]; projects:
       {blogShown && posts.length > 0 ? (
         <section id="blog" className="ln-section hm-anchor" aria-labelledby="ln-blog">
           <div className="hf-head">
-            <h2 id="ln-blog" className="ln-h2">{lang === "en" ? "Latest articles" : "Últimos artículos"}</h2>
+            <h2 id="ln-blog" className="ln-h2">Blog</h2>
             <Link href={href("/blog")} className="ln-explore-link">{lang === "en" ? "See all articles" : "Ver todos los artículos"} ▸</Link>
           </div>
           <ul className={"hf-grid hf-count-" + posts.length}>
             {posts.map((p) => (
               <li key={p.slug}>
                 <Link href={blogPostPath(lang, p)} className="hf-card hf-post">
-                  <time className="hf-date" dateTime={p.publishedAt}>{dateLabel(p.publishedAt, lang)}</time>
-                  <h3>{p.title[lang] || p.title.es}</h3>
-                  <p>{p.summary[lang] || p.summary.es}</p>
-                  <span className="hf-more">{lang === "en" ? "Read article" : "Leer artículo"} <span aria-hidden>▸</span></span>
+                  <span className="hf-thumb" aria-hidden>
+                    {p.coverImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={p.coverImage} alt="" loading="lazy" decoding="async" />
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z" />
+                        <path d="M4 17a3 3 0 0 1 3-3h12M8 8h7M8 11h5" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="hf-post-text">
+                    <time className="hf-date" dateTime={p.publishedAt}>{dateLabel(p.publishedAt, lang)}</time>
+                    <h3>{p.title[lang] || p.title.es}</h3>
+                  </span>
                 </Link>
               </li>
             ))}
@@ -54,7 +66,7 @@ export function HomeFeatures({ posts, projects }: { posts: HomePost[]; projects:
       {projectsShown && projects.length > 0 ? (
         <section id="proyectos" className="ln-section hm-anchor" aria-labelledby="ln-home-projects">
           <div className="hf-head">
-            <h2 id="ln-home-projects" className="ln-h2">{lang === "en" ? "Featured projects" : "Proyectos destacados"}</h2>
+            <h2 id="ln-home-projects" className="ln-h2">{lang === "en" ? "Projects" : "Proyectos"}</h2>
             <Link href={href("/proyectos")} className="ln-explore-link">{lang === "en" ? "See all projects" : "Ver todos los proyectos"} ▸</Link>
           </div>
           <ul className={"hf-grid hf-count-" + projects.length}>
@@ -63,27 +75,27 @@ export function HomeFeatures({ posts, projects }: { posts: HomePost[]; projects:
               const text = p.copy[lang]?.title ? p.copy[lang] : p.copy.es;
               return (
                 <li key={p.id}>
-                  <Link href={href("/proyectos/" + p.id)} className="hf-card">
+                  <article className="hf-card hf-project">
                     {media ? (
-                      <span className="hf-media">
+                      <Link href={href("/proyectos/" + p.id)} className="hf-media" tabIndex={-1} aria-hidden>
                         {media.kind === "video" ? <DemoVideo name={media.name} label={media.alt[lang]} /> : (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={media.src} alt={media.alt[lang]} loading="lazy" decoding="async" />
+                          <img src={media.src} alt="" loading="lazy" decoding="async" />
                         )}
-                      </span>
+                      </Link>
                     ) : null}
-                    <span className="hf-body">
-                      <span className="hf-title">
+                    <div className="hf-body">
+                      <h3 className="hf-title">
                         {p.icon ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={thumb(p.icon)} alt="" width={28} height={28} loading="lazy" decoding="async" />
                         ) : null}
-                        <span>{text.title}</span>
-                      </span>
-                      <span className="hf-desc">{text.body}</span>
-                      <span className="hf-more">{lang === "en" ? "View project" : "Ver proyecto"} <span aria-hidden>▸</span></span>
-                    </span>
-                  </Link>
+                        <Link href={href("/proyectos/" + p.id)} className="hf-project-link">{text.title}</Link>
+                      </h3>
+                      <p className="hf-desc">{text.body}</p>
+                      <ProjectLinks project={p} lang={lang} />
+                    </div>
+                  </article>
                 </li>
               );
             })}

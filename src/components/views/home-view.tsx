@@ -10,6 +10,7 @@ import type { HomeProject } from "@/components/personal-projects";
 import { GitHubIcon, InstagramBrandIcon, LinkedInIcon, TelegramIcon, XIcon } from "@/components/icons/social";
 import { useSiteSettings } from "@/components/site-settings-context";
 import { SERVICE_IDS } from "@/content/home-copy";
+import { ServiceArt } from "@/components/landing-visuals";
 
 import { useLocale } from "@/i18n/locale-provider";
 import { REFERRALS_ENABLED } from "@/lib/features";
@@ -77,6 +78,7 @@ export function HomeView({ posts = [], projects = [] }: { posts?: HomePost[]; pr
               return (
                 <li key={id}>
                   <Link href={`${href("/servicios")}#${id}`} className="ln-service" data-id={id} data-testid={`service-${id}`}>
+                    <span className="ln-service-art" aria-hidden><ServiceArt id={id} /></span>
                     <span className="ln-service-text">
                       <CopyText as="h3" className="ln-service-title" copyKey={`landing.home.services.items.${i}.title`} value={it.title} />
                       <CopyText as="p" className="ln-service-body" copyKey={`landing.home.services.items.${i}.body`} value={it.body} />
@@ -101,20 +103,8 @@ export function HomeView({ posts = [], projects = [] }: { posts?: HomePost[]; pr
               <Link href={href("/sobre-mi")} className="hm-more ln-btn-sm"><CopyText copyKey="landing.more.about.more" value={m.about.more} /> ▸</Link>
             </div>
           </div>
-          <nav className="ln-explore" aria-label={c.explore.title}>
-            <CopyText as="span" className="ln-explore-title" copyKey="landing.home.explore.title" value={c.explore.title} />
-            {c.explore.items.map((it, i) => (
-              <Link key={it.to} href={href(it.to)} className="ln-explore-link">
-                <CopyText copyKey={`landing.home.explore.items.${i}.label`} value={it.label} /> ▸
-              </Link>
-            ))}
-          </nav>
         </section>
 
-        <p className="hm-agents">
-          <CopyText copyKey="landing.home.agents.lead" value={c.agents.lead} />{" "}
-          <a href="/llms.txt" className="hm-agents-link"><CopyText copyKey="landing.home.agents.link" value={c.agents.link} /></a>
-        </p>
       </main>
 
       <div className={stickyOn ? "ln-sticky is-on" : "ln-sticky"} aria-hidden={!stickyOn}>
@@ -144,6 +134,10 @@ export function HomeView({ posts = [], projects = [] }: { posts?: HomePost[]; pr
         </a>
         </div>
       </footer>
+        <p className="hm-agents">
+          <CopyText copyKey="landing.home.agents.lead" value={c.agents.lead} />{" "}
+          <a href="/llms.txt" className="hm-agents-link"><CopyText copyKey="landing.home.agents.link" value={c.agents.link} /></a>
+        </p>
     </div>
   );
 }

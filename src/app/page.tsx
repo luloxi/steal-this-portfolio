@@ -56,7 +56,7 @@ export default async function HomePage() {
     .filter((p) => p.published)
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .slice(0, 3)
-    .map(({ slug, slugEn, publishedAt, title, summary }) => ({ slug, slugEn: slugEn ?? null, publishedAt, title, summary }));
+    .map(({ slug, slugEn, publishedAt, title, summary, coverImage }) => ({ slug, slugEn: slugEn ?? null, publishedAt, title, summary, coverImage }));
   const c = homeCopy[locale];
   const svc = servicesCopy[locale];
   const graph = [

@@ -66,7 +66,7 @@ export const messages = {
       layout: "story:0,story:1,job:2,story:2,job:1,story:3,job:0,story:4,pubs:0,story:5",
       linkedInCta: "LinkedIn",
       linkedInDetail: "Mi experiencia laboral y contactos profesionales",
-      articlesCta: "Artículos",
+      articlesCta: "blog",
       articlesDetail: "Lo que escribo en el blog",
     },
     projects: {
@@ -295,7 +295,7 @@ export const messages = {
       layout: "story:0,story:1,job:2,story:2,story:3,job:1,talk:0,story:4,job:0,pubs:0,story:5",
       linkedInCta: "LinkedIn",
       linkedInDetail: "My work history and professional network",
-      articlesCta: "Articles",
+      articlesCta: "blog",
       articlesDetail: "What I write on the blog",
     },
     projects: {

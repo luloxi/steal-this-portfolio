@@ -3,12 +3,12 @@
 import type { ComponentType } from "react";
 import { PersonalProjects, type HomeProject } from "@/components/personal-projects";
 import Image from "next/image";
+import Link from "next/link";
 import { CpRow } from "@/components/cp-row";
 import { BuidlGuidlIcon } from "@/components/icons/brands";
 import {
   LastFmIcon,
   LetterboxdBrandIcon,
-  LinkedInIcon,
   SpotifyIcon,
 } from "@/components/icons/social";
 import { PageShell } from "@/components/page-shell";
@@ -35,7 +35,7 @@ type OrgLogo =
 const orgLogos: Record<string, OrgLogo> = {
   "Input Output Global": {
     type: "image",
-    src: "/orgs/input-output.jpg",
+    src: "/orgs/input-output-transparent.v2.webp",
     alt: "Input Output Global",
   },
   BuidlGuidl: { type: "icon", Icon: BuidlGuidlIcon },
@@ -76,7 +76,7 @@ const platforms = [
  * (D1 over the code defaults); hidden ones only reach the admin in edit mode.
  */
 export function AboutView({ publications, projects = [] }: { publications: readonly Publication[]; projects?: HomeProject[] }) {
-  const { t, href } = useLocale();
+  const { t, href, locale } = useLocale();
   const settings = useSiteSettings();
   const editOn = useEditMode();
   const blogShown = useSectionShown("blog");
@@ -105,31 +105,19 @@ export function AboutView({ publications, projects = [] }: { publications: reado
     <PageShell title={about.title}>
       <div className="space-y-8">
         {/* Order (Luciano, 2026-11-28): LinkedIn, articles, experience newest first, tastes last. */}
-        <div className="cp-list">
-          {linkedInHref ? (
-            <CpRow
-              href={linkedInHref}
-              label={about.linkedInCta}
-              detail={about.linkedInDetail}
-              accent="#0A66C2"
-              Icon={LinkedInIcon}
-              iconClass="text-[#0A66C2]"
-              iconSize="lg"
-            />
-          ) : null}
-          {blogShown ? (
-            <CpRow
-              href={href("/blog")}
-              external={false}
-              label={about.articlesCta}
-              detail={about.articlesDetail}
-              accent="var(--section-blog)"
-              Icon={ArticlesIcon}
-              iconClass="text-[var(--section-blog)]"
-              iconSize="lg"
-            />
-          ) : null}
-        </div>
+        {linkedInHref || blogShown ? (
+          <p className="about-start-links">
+            {linkedInHref ? (
+              <>
+                {locale === "en" ? "Work history and professional contacts on " : "Mi experiencia laboral y contactos profesionales están en "}
+                <a href={linkedInHref} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </>
+            ) : null}
+            {linkedInHref && blogShown ? (locale === "en" ? "; articles on the " : "; mis artículos, en el ") : null}
+            {!linkedInHref && blogShown ? (locale === "en" ? "Articles on the " : "Mis artículos están en el ") : null}
+            {blogShown ? <Link href={href("/blog")}>blog</Link> : null}.
+          </p>
+        ) : null}
         <div
           className="cp-panel about-story"
           style={{ ["--cp-accent" as string]: "var(--section-about)" }}
@@ -212,16 +200,6 @@ export function AboutView({ publications, projects = [] }: { publications: reado
   );
 }
 
-/** A page with lines: the link to the blog articles. */
-function ArticlesIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M6 2.75h8.5L19 7.25v14H6z" />
-      <path d="M14.5 2.75v4.5H19M9 11.5h7M9 15h7M9 18.5h4.5" />
-    </svg>
-  );
-}
-
 /** accent: optional CSS color for the card ("" = theme palette). */
 type Job = { period: string; title: string; org: string; description: string; accent?: string };
 
@@ -280,7 +258,17 @@ function JobCard({ item, i, label }: { item: Job; i: number; label: string }) {
     <aside className="job-card tl-item" data-brand-accent={accent === item.accent ? "" : undefined} style={{ ["--cp-accent" as string]: accent }} aria-label={`${label}: ${item.org}`}>
       {logo ? (
         <span className={`tl-logo job-logo${logo.type === "image" && logo.light ? " job-logo-light" : ""} inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden sm:h-16 sm:w-16`}>
-          {logo.type === "image" ? (
+          {logo.type === "image" && item.org === "FEDUN" ? (
+            <>
+              <Image src={logo.src} alt={logo.alt} width={64} height={64} className="h-full w-full object-contain logo-light-theme" />
+              <Image src="/orgs/fedun-dark.v2.png" alt={logo.alt} width={64} height={64} className="h-full w-full object-contain logo-dark-theme" />
+            </>
+          ) : logo.type === "image" && item.org === "Input Output Global" ? (
+            <>
+              <Image src="/orgs/input-output-light.v2.webp" alt={logo.alt} width={64} height={64} className="h-full w-full object-contain logo-light-theme" />
+              <Image src={logo.src} alt={logo.alt} width={64} height={64} className="h-full w-full object-contain logo-dark-theme" />
+            </>
+          ) : logo.type === "image" ? (
             <Image src={logo.src} alt={logo.alt} width={64} height={64} className={`h-full w-full ${logo.light ? "object-contain" : "object-cover"}`} />
           ) : (
             <logo.Icon className="h-12 w-12 text-foreground sm:h-14 sm:w-14" />

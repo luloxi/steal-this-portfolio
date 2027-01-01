@@ -10,7 +10,21 @@ export type HomeProject = {
   id: string;
   icon: string;
   copy: { es: { title: string; body: string }; en: { title: string; body: string } };
+  liveUrl?: string;
+  github?: string;
 };
+
+export function ProjectLinks({ project, lang }: { project: HomeProject; lang: "es" | "en" }) {
+  const { href } = useLocale();
+  const en = lang === "en";
+  return (
+    <span className="project-links">
+      {project.liveUrl ? <a className="project-link-btn" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{en ? "Visit site" : "Ver sitio"}</a> : null}
+      <Link className="project-link-btn" href={href("/proyectos/" + project.id)}>Demo</Link>
+      {project.github ? <a className="project-link-btn" href={project.github} target="_blank" rel="noopener noreferrer">{en ? "Code" : "Código"}</a> : null}
+    </span>
+  );
+}
 
 export function PersonalProjects({ projects }: { projects: HomeProject[] }) {
   const { href, locale, landing } = useLocale();
@@ -19,7 +33,7 @@ export function PersonalProjects({ projects }: { projects: HomeProject[] }) {
   return (
 <div className="ln personal-projects">
 <section id="proyectos" className="ln-section hm-anchor" aria-labelledby="ln-projects">
-  <h2 id="ln-projects" className="ln-h2">{locale === "en" ? "My personal projects" : "Mis proyectos personales"}</h2>
+  <h2 id="ln-projects" className="ln-h2">{locale === "en" ? "Projects" : "Proyectos"}</h2>
   <ul className="ln-projects">
     {projects.map((p) => {
       const lang = locale === "en" ? "en" : "es";
@@ -35,6 +49,7 @@ export function PersonalProjects({ projects }: { projects: HomeProject[] }) {
             <Link href={path} className="ln-project-link">{text.title}</Link>
           </h3>
           <p className="ln-project-body">{text.body}</p>
+          <ProjectLinks project={p} lang={lang} />
         </li>
       );
     })}

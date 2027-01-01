@@ -13,6 +13,8 @@ export async function getPersonalProjects(): Promise<HomeProject[]> {
     return [{
       id: p.id,
       icon: p.icon,
+      liveUrl: p.liveUrl || "",
+      github: p.github || "",
       copy: {
         es: { title: projectTitle(p, "es"), body: projectBody(p, "es") },
         en: { title: projectTitle(p, "en"), body: projectBody(p, "en") },

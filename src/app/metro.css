@@ -737,3 +737,113 @@ html:root:root:root:root:root:root body .hm-footer > :is(.nl-form,.hm-footer-lin
  html:root:root:root:root:root:root body .hm-footer > .hm-footer-links > a.hm-footer-blog { grid-column:span 5 !important; }
  html:root:root:root:root:root:root body .hm-footer > .hm-footer-links > .hm-social { grid-column:span 3 !important; width:100% !important; }
 }
+
+/* Floating logos: no background tiles behind About or project icons */
+html:root:root:root:root:root:root:root body :is(.job-logo,.tl-logo,.talk-logo,.talk-card .talk-logo,.cp-shell .cp-row-icon,.ln-project-icon,.hf-title img) {
+ background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important;
+}
+html:root:root:root:root:root:root:root body :is(.job-logo,.tl-logo)::before, html:root:root:root:root:root:root:root body :is(.job-logo,.tl-logo)::after { display:none !important; }
+html:root:root:root:root:root:root:root body .cp-shell .job-logo { width:56px !important; height:56px !important; }
+html:root:root:root:root:root:root:root body .cp-shell .job-logo img { object-fit:contain !important; }
+html:root:root:root:root:root:root:root body img[src="/projects/cename-transparent.v2.webp"] { background:transparent !important; }
+:root.dark body img:is([src="/projects/cename-transparent.v2.webp"]) { filter:invert(1) !important; }
+
+
+/* Short About intro links */
+html:root:root:root:root:root:root:root body .cp-shell .about-start-links { margin:0 !important; color:var(--soft); font-size:14px; line-height:1.5; }
+html:root:root:root:root:root:root:root body .cp-shell .about-start-links a { color:var(--neon) !important; text-decoration:underline; text-underline-offset:3px; }
+html:root:root:root:root:root:root:root body .cp-shell .space-y-8:has(> .about-story) { gap:14px !important; }
+
+/* Compact landing and service entrance */
+html:root:root:root:root:root:root:root body .ln-main { padding-top:68px !important; padding-bottom:16px !important; gap:22px !important; }
+html:root:root:root:root:root:root:root body .ln-main .ln-service {
+ display:grid !important; grid-template-columns:64px minmax(0,1fr) !important; align-items:center !important;
+ gap:4px 12px !important; padding:12px 14px !important;
+ border-top:3px solid var(--line-accent,var(--neon)) !important;
+ transition:transform .2s ease, border-color .2s ease;
+}
+html:root:root:root:root:root:root:root body .ln-main .ln-services > li:nth-child(4n+1) { --line-accent:var(--neon); }
+html:root:root:root:root:root:root:root body .ln-main .ln-services > li:nth-child(4n+2) { --line-accent:var(--secondary); }
+html:root:root:root:root:root:root:root body .ln-main .ln-services > li:nth-child(4n+3) { --line-accent:var(--secondary); }
+html:root:root:root:root:root:root:root body .ln-main .ln-services > li:nth-child(4n+4) { --line-accent:var(--neon); }
+html:root:root:root:root:root:root:root body .ln-main .ln-service-art { display:block; width:64px; height:44px; --sa-acc:var(--line-accent,var(--neon)); --ln-ink:var(--ink); --ln-card:var(--card); }
+html:root:root:root:root:root:root:root body .ln-main .ln-service-art .sa { width:100%; height:100%; }
+html:root:root:root:root:root:root:root body .ln-main .ln-service-art .sa :is(.sa-box,.sa-ring-ok,.sa-hub) { fill:transparent; }
+html:root:root:root:root:root:root:root body .ln-main .ln-service-art * { animation:none !important; }
+html:root:root:root:root:root:root:root body .ln-main .ln-service-text { min-width:0; }
+html:root:root:root:root:root:root:root body .ln-main h1.ln-first { color:var(--neon) !important; display:flex; align-items:center; gap:12px; }
+html:root:root:root:root:root:root:root body .ln-main h1.ln-first::after { content:"" !important; display:block !important; height:3px; flex:1; background:linear-gradient(90deg,var(--neon),var(--secondary) 35%,transparent); }
+@keyframes ln-service-in {
+ from { opacity:0; transform:perspective(700px) rotateX(22deg) translateY(12px); }
+ to { opacity:1; transform:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+ html:root:root:root:root:root:root:root body .ln-main .ln-services > li { animation:ln-service-in .55s cubic-bezier(.2,.7,.2,1) both; transform-origin:50% 0; }
+ html:root:root:root:root:root:root:root body .ln-main .ln-services > li:nth-child(2) { animation-delay:.06s; }
+ html:root:root:root:root:root:root:root body .ln-main .ln-services > li:nth-child(3) { animation-delay:.12s; }
+ html:root:root:root:root:root:root:root body .ln-main .ln-services > li:nth-child(4) { animation-delay:.18s; }
+ html:root:root:root:root:root:root:root body .ln-main .ln-service-art { transition:transform .2s ease; }
+ @media (hover:hover) {
+  html:root:root:root:root:root:root:root body .ln-main .ln-service:hover { transform:translateY(-3px) !important; }
+  html:root:root:root:root:root:root:root body .ln-main .ln-service:hover .ln-service-art { transform:rotate(-7deg) scale(1.08); }
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ html:root:root:root:root:root:root:root body .ln-main .ln-services > li, html:root:root:root:root:root:root:root body .ln-main .ln-service, html:root:root:root:root:root:root:root body .ln-main .ln-service-art { animation:none !important; transition:none !important; transform:none !important; }
+}
+
+/* Blog entries: featured image left, title and date right */
+html:root:root:root:root:root:root:root body #blog .hf-grid { grid-template-columns:minmax(0,1fr) !important; gap:8px !important; }
+html:root:root:root:root:root:root:root body .ln-main .hf-post { display:grid !important; grid-template-columns:96px minmax(0,1fr) !important; align-items:center; gap:12px !important; padding:8px 12px !important; }
+html:root:root:root:root:root:root:root body .hf-thumb { display:grid; place-items:center; width:96px; height:64px; color:var(--neon); overflow:hidden; }
+html:root:root:root:root:root:root:root body .hf-thumb img { display:block; width:100%; height:100%; object-fit:contain; }
+html:root:root:root:root:root:root:root body .hf-post-text { display:flex; flex-direction:column; gap:4px; min-width:0; }
+html:root:root:root:root:root:root:root body .hf-post h3 { font-size:16px !important; line-height:1.35 !important; }
+
+/* Project buttons */
+html:root:root:root:root:root:root:root body .project-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:8px; position:relative; z-index:2; }
+html:root:root:root:root:root:root:root body .project-link-btn {
+ display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+ min-height:32px; padding:5px 10px; border:1px solid var(--neon); border-radius:3px;
+ background:transparent; color:var(--ink) !important; font-family:var(--font); font-size:13px; line-height:1.2;
+ text-decoration:none !important; white-space:nowrap;
+}
+html:root:root:root:root:root:root:root body .project-link-btn:hover, html:root:root:root:root:root:root:root body .project-link-btn:focus-visible { background:color-mix(in srgb,var(--neon) 16%,transparent); outline:none; box-shadow:0 0 0 1px var(--neon); }
+html:root:root:root:root:root:root:root body .hf-project { position:relative; }
+html:root:root:root:root:root:root:root body .hf-project-link { color:inherit !important; text-decoration:none !important; }
+html:root:root:root:root:root:root:root body .hf-project-link::after { content:""; position:absolute; inset:0; z-index:1; }
+html:root:root:root:root:root:root:root body .hf-project:hover { background:color-mix(in srgb,var(--neon) 10%,var(--card)); }
+html:root:root:root:root:root:root:root body .hf-project .hf-title { margin:0; font-weight:500; }
+html:root:root:root:root:root:root:root body .hf-project .hf-media { aspect-ratio:16 / 9; }
+
+/* Footer content floats without containers */
+html:root:root:root:root:root:root:root body .hm-footer { background:transparent !important; }
+html:root:root:root:root:root:root:root body .hm-footer > :is(.nl-form,.hm-footer-links,.hm-footer-actions) {
+ background:transparent !important; border:0 !important; box-shadow:none !important; padding:4px 0 !important;
+}
+html:root:root:root:root:root:root:root body .hm-footer > :is(.nl-form,.hm-footer-links,.hm-footer-actions)::before,
+html:root:root:root:root:root:root:root body .hm-footer > :is(.nl-form,.hm-footer-links,.hm-footer-actions)::after { display:none !important; }
+html:root:root:root:root:root:root:root body .hm-landing > .hm-agents { box-sizing:border-box; width:100%; max-width:var(--w); margin:0 auto !important; padding:0 var(--g) 16px !important; }
+
+@media(min-width:1000px) {
+ html:root:root:root:root:root:root:root body #blog .hf-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+ html:root:root:root:root:root:root:root body .ln-main .hf-post { grid-template-columns:76px minmax(0,1fr) !important; gap:10px !important; padding:8px !important; }
+ html:root:root:root:root:root:root:root body .hf-thumb { width:76px; height:64px; }
+}
+@media(max-width:699px) {
+ html:root:root:root:root:root:root:root body .ln-main { padding-top:64px !important; }
+ html:root:root:root:root:root:root:root body .ln-main .ln-service { grid-template-columns:48px minmax(0,1fr) !important; gap:10px !important; padding:10px 0 !important; border-top:0 !important; }
+ html:root:root:root:root:root:root:root body .ln-main .ln-service-art { width:48px; height:36px; }
+ html:root:root:root:root:root:root:root body .ln-main .hf-post { grid-template-columns:72px minmax(0,1fr) !important; gap:10px !important; padding:8px !important; }
+ html:root:root:root:root:root:root:root body .hf-thumb { width:72px; height:56px; }
+}
+
+html:root:root:root:root:root:root:root body .logo-dark-theme { display:none !important; }
+html:root:root:root:root:root:root:root.dark body .logo-dark-theme { display:block !important; }
+html:root:root:root:root:root:root:root.dark body .logo-light-theme { display:none !important; }
+
+html:root:root:root:root:root:root:root body .hm-footer .hm-social { justify-content:center !important; }
+@media(min-width:1000px) {
+ html:root:root:root:root:root:root:root body #blog .hf-grid.hf-count-1 { grid-template-columns:minmax(0,1fr) !important; }
+ html:root:root:root:root:root:root:root body #blog .hf-grid.hf-count-2 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}

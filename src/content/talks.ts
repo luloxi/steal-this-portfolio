@@ -51,10 +51,10 @@ export const TALKS: readonly Talk[] = [
     },
     // SAMI logo, the cover art of the Luma event page.
     image: {
-      src: "/talks/sami-logo.webp",
+      src: "/talks/sami-transparent.v2.webp",
       width: 800,
       height: 800,
-      alt: { es: "Logo de SAMI: una cara sonriente de dos ojos cuadrados en celeste sobre fondo violeta", en: "SAMI logo: a smiling face with two square light blue eyes on a purple background" },
+      alt: { es: "Logo de SAMI: una cara sonriente de dos ojos cuadrados en celeste", en: "SAMI logo: a smiling face with two square light blue eyes on a purple background" },
     },
     photos: [],
   },
@@ -139,7 +139,7 @@ export const TALKS: readonly Talk[] = [
       after: " to certify artworks on Stellar, and on 28/11/2026 we took second place at the Stellar Apex / Sin Coordenada hackathon in Mendoza.",
     },
     image: {
-      src: "/projects/cename.v1.png",
+      src: "/projects/cename-transparent.v2.webp",
       width: 512,
       height: 512,
       alt: { es: "Logo de CENAME", en: "CENAME logo" },
