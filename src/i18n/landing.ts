@@ -1,4 +1,5 @@
 import { homeCopy, homeMore } from "@/content/home-copy";
+import { TALKS } from "@/content/talks";
 import type { Locale } from "./types";
 
 /**
@@ -12,6 +13,7 @@ export function landingCopy(locale: Locale) {
   return {
     home,
     more: homeMore[locale],
+    talks: TALKS.map((t) => ({ ...t[locale] })),
   };
 }
 

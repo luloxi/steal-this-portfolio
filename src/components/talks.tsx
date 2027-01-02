@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyText } from "@/components/copy-text";
 import { useLocale } from "@/i18n/locale-provider";
 import { formatTalkPeriod, isInternalUrl, TALKS, type MilestoneKind, type Talk } from "@/content/talks";
 
@@ -14,23 +15,25 @@ function marker(talk: Talk, lang: "es" | "en"): string {
 }
 
 function TalkCopy({ talk, lang, open }: { talk: Talk; lang: "es" | "en"; open: string }) {
-  const c = talk[lang];
-  const { href } = useLocale();
+  const { href, landing } = useLocale();
+  const idx = TALKS.findIndex((t) => t.url === talk.url);
+  const c = (idx >= 0 && landing.talks[idx]) || talk[lang];
+  const baseKey = idx >= 0 ? `landing.talks.${idx}` : undefined;
   const internal = isInternalUrl(talk.url);
   return (
     <p className="talk-text">
-      {c.before}
+      <CopyText copyKey={baseKey ? `${baseKey}.before` : undefined} value={c.before} />
       {internal ? (
         <a href={href(talk.url)} className="talk-link">
-          {c.link}
+          <CopyText copyKey={baseKey ? `${baseKey}.link` : undefined} value={c.link} />
         </a>
       ) : (
         <a href={talk.url} target="_blank" rel="noopener noreferrer" className="talk-link">
-          {c.link}
+          <CopyText copyKey={baseKey ? `${baseKey}.link` : undefined} value={c.link} />
           <span className="sr-only"> ({open})</span>
         </a>
       )}
-      {c.after}
+      <CopyText copyKey={baseKey ? `${baseKey}.after` : undefined} value={c.after} />
     </p>
   );
 }
