@@ -41,6 +41,8 @@ export function AboutReorder({ body, layoutRaw, timeline }: { body: string; layo
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [live, setLive] = useState("");
+  const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [overIdx, setOverIdx] = useState<number | null>(null);
   // Buttons stay off until the page shows the saved order, so the next move starts from it.
   const [refreshing, startRefresh] = useTransition();
   if (!editOn) return null;
@@ -68,6 +70,33 @@ export function AboutReorder({ body, layoutRaw, timeline }: { body: string; layo
       if (err) return err;
     }
     return saveCopy("about.layout", loc, serializeLayout(r.items));
+  };
+
+  const applyReorder = async (from: number, to: number) => {
+    if (from === to || locked) return;
+    setBusy(true);
+    setMsg("");
+    const items = [...mine.layout];
+    const [moved] = items.splice(from, 1);
+    items.splice(to, 0, moved);
+    const o = messagesFor(other).about;
+    const theirs = layoutFor(o.body, o.layout, o.timeline.length);
+    const mirror = theirs.stories === mine.stories && serializeLayout(theirs.layout) === serializeLayout(mine.layout);
+    let err = await saveCopy("about.layout", lang, serializeLayout(items));
+    if (!err && mirror) {
+      const tItems = [...theirs.layout];
+      const [tMoved] = tItems.splice(from, 1);
+      tItems.splice(to, 0, tMoved);
+      err = await saveCopy("about.layout", other, serializeLayout(tItems));
+    }
+    setBusy(false);
+    if (err) {
+      setMsg(err === "session" ? T.session : `${T.error} (${err})`);
+      return;
+    }
+    if (!mirror) setMsg(T.apart);
+    setLive(`${label(mine.layout[from])} ${T.moved} ${to + 1}`);
+    startRefresh(() => router.refresh());
   };
 
   const move = async (from: number, dir: -1 | 1) => {
@@ -99,8 +128,36 @@ export function AboutReorder({ body, layoutRaw, timeline }: { body: string; layo
           <p className="ab-order-hint">{T.intro}</p>
           <ol className="ab-order-list">
             {mine.layout.map((it, i) => (
-              <li key={`${it.kind}:${it.index}`} className={`ab-order-item is-${it.kind}`}>
-                <span className="ab-order-n" aria-hidden>{i + 1}</span>
+              <li
+                key={`${it.kind}:${it.index}`}
+                className={`ab-order-item is-${it.kind}${overIdx === i && dragIdx !== i ? " is-over" : ""}`}
+                draggable={!locked}
+                onDragStart={() => setDragIdx(i)}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (overIdx !== i) setOverIdx(i);
+                }}
+                onDragLeave={() => {
+                  if (overIdx === i) setOverIdx(null);
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const from = dragIdx;
+                  setDragIdx(null);
+                  setOverIdx(null);
+                  if (from !== null && from !== i) void applyReorder(from, i);
+                }}
+                onDragEnd={() => {
+                  setDragIdx(null);
+                  setOverIdx(null);
+                }}
+                style={{
+                  cursor: locked ? "default" : "grab",
+                  opacity: dragIdx === i ? 0.5 : 1,
+                  outline: overIdx === i && dragIdx !== i ? "2px dashed var(--neon)" : undefined,
+                }}
+              >
+                <span className="ab-order-n" aria-hidden>⋮⋮ {i + 1}</span>
                 <span className="ab-order-label">{label(it)}</span>
                 <button type="button" className="ab-order-btn" disabled={locked || i === 0} aria-label={`${T.up}: ${label(it)}`} title={T.up} onClick={() => void move(i, -1)}>↑</button>
                 <button type="button" className="ab-order-btn" disabled={locked || i === mine.layout.length - 1} aria-label={`${T.down}: ${label(it)}`} title={T.down} onClick={() => void move(i, 1)}>↓</button>

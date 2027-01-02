@@ -4,8 +4,8 @@ import { useLocale } from "@/i18n/locale-provider";
 import { formatTalkPeriod, isInternalUrl, TALKS, type MilestoneKind, type Talk } from "@/content/talks";
 
 const labels = {
-  es: { tag: "Charlas", kind: { talk: "Charla", hackathon: "Hackathon", project: "Proyecto" }, open: "abre en otra pestaña" },
-  en: { tag: "Talks", kind: { talk: "Talk", hackathon: "Hackathon", project: "Project" }, open: "opens in a new tab" },
+  es: { tag: "Hitos", kind: { talk: "Charla", hackathon: "Hackathon", project: "Proyecto" }, open: "abre en otra pestaña" },
+  en: { tag: "Milestones", kind: { talk: "Talk", hackathon: "Hackathon", project: "Project" }, open: "opens in a new tab" },
 } as const;
 
 function marker(talk: Talk, lang: "es" | "en"): string {
@@ -53,7 +53,7 @@ function TalkLogo({ talk, lang }: { talk: Talk; lang: "es" | "en" }) {
   return <img src={talk.image.src} alt={talk.image.alt[lang]} width={talk.image.width} height={talk.image.height} loading="lazy" decoding="async" className="talk-logo" />;
 }
 
-/** Sobre mí "Charlas" block: leftover talks that are not milestones in Experiencia. Hidden when empty. */
+/** Sobre mí "Hitos" block: leftover milestones (talks, hackathons, projects) not placed in Experiencia. Hidden when empty. */
 export function Talks({ items = TALKS }: { items?: readonly Talk[] }) {
   const { locale } = useLocale();
   const lang = locale === "en" ? "en" : "es";
@@ -69,7 +69,13 @@ export function Talks({ items = TALKS }: { items?: readonly Talk[] }) {
           <li key={talk.url} className="talk">
             <div className="talk-row">
               <TalkLogo talk={talk} lang={lang} />
-              <TalkCopy talk={talk} lang={lang} open={L.open} />
+              <div className="min-w-0 flex-1">
+                <div className="job-meta">
+                  <span className="job-tag">{marker(talk, lang)}</span>
+                  <span className="job-period">{formatTalkPeriod(talk.date, lang)}</span>
+                </div>
+                <TalkCopy talk={talk} lang={lang} open={L.open} />
+              </div>
             </div>
             <TalkMedia talk={talk} lang={lang} />
           </li>
