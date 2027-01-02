@@ -56,35 +56,17 @@ function TalkLogo({ talk, lang }: { talk: Talk; lang: "es" | "en" }) {
   return <img src={talk.image.src} alt={talk.image.alt[lang]} width={talk.image.width} height={talk.image.height} loading="lazy" decoding="async" className="talk-logo" />;
 }
 
-/** Sobre mí "Hitos" block: leftover milestones (talks, hackathons, projects) not placed in Experiencia. Hidden when empty. */
+/** Sobre mí leftover milestones (talks, hackathons, projects): same card aesthetic as TalkMilestone / experience. */
 export function Talks({ items = TALKS }: { items?: readonly Talk[] }) {
   const { locale } = useLocale();
   const lang = locale === "en" ? "en" : "es";
-  const L = labels[lang];
   if (items.length === 0) return null;
   return (
-    <section className="pubs talks" aria-label={L.tag} data-testid="talks">
-      <div className="pubs-head">
-        <span className="pubs-tag">{L.tag}</span>
-      </div>
-      <ul className="talks-list">
-        {items.map((talk) => (
-          <li key={talk.url} className="talk">
-            <div className="talk-row">
-              <TalkLogo talk={talk} lang={lang} />
-              <div className="min-w-0 flex-1">
-                <div className="job-meta">
-                  <span className="job-tag">{marker(talk, lang)}</span>
-                  <span className="job-period">{formatTalkPeriod(talk.date, lang)}</span>
-                </div>
-                <TalkCopy talk={talk} lang={lang} open={L.open} />
-              </div>
-            </div>
-            <TalkMedia talk={talk} lang={lang} />
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div className="space-y-4" aria-label={labels[lang].tag} data-testid="talks">
+      {items.map((talk) => (
+        <TalkMilestone key={talk.url} talk={talk} />
+      ))}
+    </div>
   );
 }
 
