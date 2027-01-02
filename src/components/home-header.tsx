@@ -100,15 +100,17 @@ export function HomeHeader({ items, label, menuLabel, homeHref }: { items: HomeN
 
 /** Shared by every page through the root layout. */
 export function SiteHeader() {
-  const { href, locale, landing } = useLocale();
+  const { t, href, locale, landing } = useLocale();
   const pathname = usePathname();
   const nav = landing.more.nav;
   const items = useMemo<HomeNavItem[]>(() => [
     { label: nav.services, to: href("/servicios") },
+    { label: t.sections.projects, to: href("/proyectos") },
+    { label: landing.home.footer.blog, to: href("/blog") },
     { label: nav.about, to: href("/sobre-mi") },
     { label: nav.contact, to: href("/contacto") },
     { label: nav.hire, to: href("/contacto"), hire: true },
-  ], [nav, href]);
+  ], [nav, t.sections.projects, landing.home.footer.blog, href]);
   return (
     <HomeHeader key={pathname} items={items} label={locale === "es" ? "Secciones" : "Sections"} menuLabel={locale === "es" ? "Menú" : "Menu"} homeHref={href("/")} />
   );
